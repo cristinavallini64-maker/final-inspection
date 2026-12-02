@@ -128,15 +128,15 @@ TESTDATA["cm3"] = {
   test: {
     title: "Test 3",
     ex: [
-      { type: "gap", rubric: "Complete Sara's message with must, have to, can, could or be able to in the correct form. The words in brackets tell you the meaning.", it: "Le parole tra parentesi indicano il significato: scegli tu il modale e la forma.", items: [
-        { t: "At my new school we ___ wear a uniform, which is great. (it isn't necessary)", a: ["don't have to", "do not have to"] },
-        { t: "But we ___ use our phones in class. (it's forbidden)", a: ["mustn't", "must not", "can't", "cannot"] },
-        { t: "Last week I ___ stay late for a meeting. (it was necessary)", a: ["had to"] },
-        { t: "Luckily I ___ catch the last bus home. (I managed)", a: ["was able to"] },
-        { t: "Next year we ___ choose a work placement. (it will be necessary)", a: ["will have to", "'ll have to"] },
-        { t: "I really ___ study harder for maths. (I think it's important)", a: ["must"] },
-        { t: "___ I call you on Sunday? (asking for permission)", a: ["Can", "Could", "May"] },
-        { t: "I ___ call you last Sunday because my phone was broken. (it wasn't possible)", a: ["couldn't", "could not", "wasn't able to", "was not able to"] }
+      { type: "gap", rubric: "Complete Sara's message with must, have to, can, could or be able to in the correct form.", it: "Scegli tu il modale e la forma: è il contesto a dirti quale serve.", items: [
+        { t: "At my new school we ___ wear a uniform: we can wear whatever we like, which is great.", a: ["don't have to", "do not have to"] },
+        { t: "But we ___ use our phones in class: if a teacher sees one, she takes it away.", a: ["mustn't", "must not", "can't", "cannot"] },
+        { t: "Last week I ___ stay late for a meeting, so I missed my favourite programme.", a: ["had to"] },
+        { t: "The meeting finished at seven, but luckily I ___ catch the last bus home.", a: ["was able to"] },
+        { t: "Next year we ___ choose a work placement: it's compulsory for everyone.", a: ["will have to", "'ll have to", "have to"] },
+        { t: "My parents never check, but I know I ___ study harder for maths.", a: ["must", "have to"] },
+        { t: "___ I call you on Sunday, or will you be busy?", a: ["Can", "Could", "May"] },
+        { t: "I ___ call you last Sunday because my phone was broken.", a: ["couldn't", "could not", "wasn't able to", "was not able to"] }
       ]},
       { type: "fix", find: true, rubric: FIX, it: FIX_IT, items: [
         { t: "You [don't have to] drive faster than 50 here. It's the law.", a: ["mustn't", "must not", "can't", "cannot"] },
