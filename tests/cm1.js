@@ -45,6 +45,7 @@ TESTDATA["cm1"] = {
       n: 2, title: "Present tenses for the future",
       rule: `<p>For <b>arrangements</b> (something already organised, with a time and often other people) we usually use the <b>present continuous</b>:</p>
 <ul><li><em>I<b>'m meeting</b> Giulia at the station at six.</em> (not <s>I'll meet</s>)</li></ul>
+<p>For plans we can also use <b>be going to</b>: <em>I<b>'m going to meet</b> Giulia at six.</em></p>
 <p>For <b>timetables</b> and scheduled events we use the <b>present simple</b>:</p>
 <ul><li><em>The match <b>kicks off</b> at 8.45.</em></li></ul>
 <p>We use <b>will</b> for decisions made at the moment of speaking, predictions and promises:</p>
@@ -53,22 +54,22 @@ TESTDATA["cm1"] = {
         { type: "gap", rubric: "Complete the sentences with the correct form of the verbs in brackets.", it: "Scegli tu il tempo: present continuous, present simple o will.", items: [
           { t: "The museum ___ (close) at 6 pm on Sundays, so we need to hurry.", a: ["closes"] },
           { t: "'There's someone at the door.' 'Don't get up, I ___ (go).'", a: ["'ll go", "will go"] },
-          { t: "We ___ (meet) the new clients tomorrow at ten. It's in my diary.", a: ["are meeting", "'re meeting"] },
+          { t: "We ___ (meet) the new clients tomorrow at ten. It's in my diary.", a: ["are meeting", "'re meeting", "are going to meet", "'re going to meet"] },
           { t: "Hurry up! The last train ___ (leave) at 11.40.", a: ["leaves"] },
           { t: "I don't think the team ___ (win) the final. They've lost their best player.", a: ["will win", "'ll win", "is going to win"] },
-          { t: "Sara ___ (have) a party on Saturday. Have you been invited?", a: ["is having", "'s having"] },
+          { t: "Sara ___ (have) a party on Saturday. Have you been invited?", a: ["is having", "'s having", "is going to have", "'s going to have"] },
           { t: "I promise I ___ (not / tell) anyone about your plans.", a: ["won't tell", "will not tell"] },
-          { t: "What ___ (you / do) this weekend? Have you got any plans?", a: ["are you doing"] }
+          { t: "What ___ (you / do) this weekend? Have you got any plans?", a: ["are you doing", "are you going to do"] }
         ]},
         { type: "fix", rubric: "Each sentence contains a mistake (underlined). Write the correct form.", it: "La parte sottolineata è sbagliata: scrivi la forma corretta.", items: [
-          { t: "I [will see] the dentist at four tomorrow, so I can't come to training.", a: ["'m seeing", "am seeing"] },
+          { t: "I [will see] the dentist at four tomorrow, so I can't come to training.", a: ["'m seeing", "am seeing", "'m going to see", "am going to see"] },
           { t: "'The phone's ringing!' 'OK, I [answer] it.'", a: ["'ll answer", "will answer"] },
-          { t: "My cousins [will come] to stay with us next week. We've already bought their train tickets.", a: ["are coming", "'re coming"] },
+          { t: "My cousins [will come] to stay with us next week. We've already bought their train tickets.", a: ["are coming", "'re coming", "are going to come", "'re going to come"] },
           { t: "'I'm freezing.' 'I [close] the window for you.'", a: ["'ll close", "will close"] },
           { t: "Don't worry, I [lend] you the money. I promise.", a: ["'ll lend", "will lend"] },
-          { t: "We [will fly] to Lisbon on Monday. The flight is booked.", a: ["are flying", "'re flying"] },
+          { t: "We [will fly] to Lisbon on Monday. The flight is booked.", a: ["are flying", "'re flying", "are going to fly", "'re going to fly"] },
           { t: "Look at those clouds. I think it [rains] later.", a: ["'ll rain", "will rain", "is going to rain"] },
-          { t: "The final is on Sunday, but I [will work] that day. My boss has already put me on the rota.", a: ["'m working", "am working"] }
+          { t: "The final is on Sunday, but I [will work] that day. My boss has already put me on the rota.", a: ["'m working", "am working", "'m going to work", "am going to work"] }
         ]},
         { type: "kwt", rubric: "Complete the second sentence so that it means the same as the first, using the word given. Use between two and five words.", it: "Usa la parola data senza cambiarla, da 2 a 5 parole.", items: [
           { s1: "I've arranged to have dinner with my cousins tonight.", w: "HAVING", s2: "___ my cousins tonight.", a: ["I'm having dinner with", "I am having dinner with"] },

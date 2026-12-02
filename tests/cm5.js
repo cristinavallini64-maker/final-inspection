@@ -13,10 +13,10 @@ TESTDATA["cm5"] = {
       rule: `<p>We use <b>like</b>:</p>
 <ul><li>to say that something is <b>similar</b>: <em>This tastes <b>like</b> chicken.</em></li>
 <li>to ask for a description: <em>What's the weather <b>like</b> in Dublin?</em></li>
-<li>to give examples: <em>sports <b>like</b> rugby and hockey</em></li></ul>
+<li>to give examples: <em>sports <b>like</b> rugby and hockey</em> (also <b>such as</b>)</li></ul>
 <p>We use <b>as</b>:</p>
 <ul><li>for a job or a role: <em>She works <b>as</b> a pharmacist.</em></li>
-<li>in comparisons: <em>not <b>as</b> expensive <b>as</b> · the same <b>as</b></em></li></ul>
+<li>in comparisons: <em>not <b>as</b> expensive <b>as</b> (also not <b>so</b> expensive <b>as</b>) · the same <b>as</b></em></li></ul>
 <p>Compare: <em>He talks <b>like</b> a lawyer</em> (he isn't one) · <em>He works <b>as</b> a lawyer</em> (that's his job).</p>`,
       ex: [
         { type: "gap", rubric: "Complete the sentences with like or as.", it: "Like o as?", items: [

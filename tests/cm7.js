@@ -12,7 +12,7 @@ TESTDATA["cm7"] = {
       n: 19, title: "Confusing nouns",
       rule: `<p><b>nature, countryside or environment?</b></p>
 <ul><li><b>nature</b> = everything in the world not made by people (animals, plants, the weather…). No article: <em>I love being close to <b>nature</b>.</em></li>
-<li><b>the countryside</b> = land outside towns, with fields, farms and woods: <em>They live in <b>the countryside</b> near Asolo.</em></li>
+<li><b>the countryside</b> (also <b>the country</b>) = land outside towns, with fields, farms and woods: <em>They live in <b>the countryside</b> near Asolo.</em></li>
 <li><b>the environment</b> = the natural world we live in and must protect: <em>Cars are bad for <b>the environment</b>.</em></li></ul>
 <p><b>travel, journey, way or trip?</b></p>
 <ul><li><b>travel</b> = the general activity of travelling (uncountable): <em><b>Travel</b> broadens the mind.</em></li>
@@ -89,7 +89,7 @@ TESTDATA["cm7"] = {
     {
       n: 21, title: "How do I use get?",
       rule: `<ul><li><b>get</b> = obtain, buy: <em>Where can I <b>get</b> a ticket?</em></li>
-<li><b>get to</b> = arrive (not <s>arrive to</s>): <em>We <b>got to</b> Bari at midnight.</em> (also <b>get home</b>)</li>
+<li><b>get to</b> = arrive (not <s>arrive to</s>): <em>We <b>got to</b> Bari at midnight.</em> (also <b>get home</b>). With <b>arrive</b> we say <b>arrive in</b> a town or country, <b>arrive at</b> a place: <em>We <b>arrived in</b> Bari. · We <b>arrived at</b> the station.</em></li>
 <li><b>get to know</b> = meet somebody and learn about them: <em>I <b>got to know</b> Ivan at a summer camp.</em></li>
 <li><b>get</b> + adjective = become: <em>It <b>gets</b> cold in the evening.</em></li></ul>
 <p>Don't use <b>get</b> when you mean:</p>

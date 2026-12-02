@@ -14,7 +14,8 @@ TESTDATA["cm3"] = {
 <ul><li><em>I <b>must</b> phone Giulia — I haven't spoken to her for weeks. · In my job I <b>have to</b> wear a helmet.</em></li></ul>
 <p><b>must</b> has only the present form. For all the other forms we use <b>have to</b>:</p>
 <ul><li><em>I <b>had to</b> queue for an hour. · We<b>'ll have to</b> leave soon. · She<b>'s had to</b> move twice. · I don't like <b>having to</b> wait.</em></li>
-<li>Questions: <em><b>Do</b> you <b>have to</b> work on Saturdays?</em></li></ul>`,
+<li>Questions: <em><b>Do</b> you <b>have to</b> work on Saturdays?</em></li></ul>
+<p>In written rules and notices we often find <b>must</b>: <em>Passengers <b>must</b> show their passports.</em> In spoken English <b>have to</b> is also used for strong advice: <em>You <b>have to</b> see this film!</em></p>`,
       ex: [
         { type: "gap", rubric: "Complete the sentences with the correct form of must or have to.", it: "Decidi tu se serve must o have to, e in quale forma.", items: [
           { t: "Yesterday I ___ wait an hour for the bus.", a: ["had to"] },
@@ -51,6 +52,7 @@ TESTDATA["cm3"] = {
       rule: `<p><b>mustn't</b> means that something is <b>not allowed</b>; <b>don't have to</b> means that it is <b>not necessary</b>:</p>
 <ul><li><em>You <b>mustn't</b> run near the pool. (it's forbidden)</em></li>
 <li><em>You <b>don't have to</b> print the ticket — you can show it on your phone. (it isn't necessary)</em></li></ul>
+<p>To say that something is not allowed we can also use <b>can't</b>: <em>You <b>can't</b> park here.</em></p>
 <p>In the past: <em>I <b>didn't have to</b> pay</em> (it wasn't necessary) · <em>We <b>weren't allowed to</b> / <b>couldn't</b> go out</em> (it was forbidden).</p>`,
       ex: [
         { type: "gap", rubric: "Complete the sentences with mustn't or the correct form of don't have to.", it: "Vietato (mustn't) o non necessario (don't have to)? Attenzione al soggetto e al tempo.", items: [
@@ -89,7 +91,8 @@ TESTDATA["cm3"] = {
 <p>For a <b>specific success</b> in the past (= managed to) we use <b>was / were able to</b>, not could. <b>couldn't</b> is always possible:</p>
 <ul><li><em>The road was icy, but we <b>were able to</b> reach the village. (not <s>could reach</s>)</em></li></ul>
 <p><b>be able to</b> gives us all the other forms: <em><b>will be able to</b> · <b>have been able to</b> · I'd like <b>to be able to</b>…</em></p>
-<p>To ask for permission we use <b>can / could</b>, never <b>be able to</b>: <em><b>Could</b> I leave a bit earlier today?</em></p>`,
+<p>To ask for permission we use <b>can / could</b> (more formal: <b>may</b>), never <b>be able to</b>: <em><b>Could</b> I leave a bit earlier today?</em></p>
+<p>For a future arrangement we can also use <b>can / can't</b>: <em>Sorry, I <b>can't</b> come on Saturday.</em></p>`,
       ex: [
         { type: "gap", rubric: "Complete the sentences with the correct form of can, could or be able to.", it: "Decidi tu la forma: can, could o be able to.", items: [
           { t: "When she was five, she ___ already read.", a: ["could"] },

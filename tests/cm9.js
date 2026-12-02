@@ -47,7 +47,7 @@ TESTDATA["cm9"] = {
     },
     {
       n: 26, title: "very, too or enough?",
-      rule: `<ul><li><b>very</b> = a lot, extremely: <em>The test was <b>very</b> difficult.</em> We don't use very with strong adjectives (<em>amazing, astonished, awful, enormous, fantastic, freezing…</em>): <em>The view was <b>amazing</b>.</em></li>
+      rule: `<ul><li><b>very</b> = a lot, extremely: <em>The test was <b>very</b> difficult.</em> We don't use very with strong adjectives (<em>amazing, astonished, awful, enormous, fantastic, freezing…</em>): <em>The view was <b>amazing</b>.</em> With them we can use <b>absolutely</b> or <b>really</b>: <em>The view was <b>absolutely</b> amazing.</em></li>
 <li><b>too</b> = more than necessary, so there is a problem: <em>It's <b>too</b> cold to go swimming.</em></li>
 <li><b>enough</b> = sufficient. It goes <b>after</b> an adjective or adverb, but <b>before</b> a noun: <em>Is it warm <b>enough</b>? · We haven't got <b>enough</b> chairs.</em></li></ul>
 <p>Often: <em><b>too</b> + adjective + <b>to</b> do · adjective + <b>enough to</b> do</em>.</p>`,

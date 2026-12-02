@@ -12,7 +12,7 @@ TESTDATA["cm8"] = {
       n: 22, title: "hope or wish?",
       rule: `<p>We use <b>hope</b> for things that are possible, with a present or future verb: <em>I <b>hope</b> the bus <b>is</b> on time. · I <b>hope</b> you<b>'ll like</b> it.</em> Also for good wishes: <em>I <b>hope</b> you <b>have</b> a nice weekend.</em></p>
 <p>We use <b>wish</b> for things that are impossible or unlikely:</p>
-<ul><li><b>wish + past simple</b> (present situation): <em>I wish I <b>lived</b> by the sea.</em></li>
+<ul><li><b>wish + past simple</b> (present situation): <em>I wish I <b>lived</b> by the sea.</em> With <b>be</b> we can use <b>was</b> or <b>were</b>: <em>I wish I <b>was / were</b> taller.</em> With <b>can</b> we use <b>could</b>: <em>I wish I <b>could</b> drive.</em></li>
 <li><b>wish + past perfect</b> (regret about the past): <em>I wish I <b>had taken</b> that job.</em></li>
 <li><b>wish + would</b> (somebody's annoying behaviour): <em>I wish he <b>would</b> answer my messages.</em></li></ul>
 <p>Don't use <b>wish</b> for good wishes with a present verb: <s>I wish you have a good trip</s> → <em>I <b>hope</b> you have a good trip.</em></p>`,

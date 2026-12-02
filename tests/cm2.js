@@ -12,6 +12,7 @@ TESTDATA["cm2"] = {
       n: 4, title: "have or have got?",
       rule: `<p><b>have got</b> is used for possession, relationships, illnesses and appointments (mainly in the present):</p>
 <ul><li><em>She<b>'s got</b> green eyes. · <b>Have</b> you <b>got</b> a minute?</em></li></ul>
+<p>With the same meaning we can also use <b>have</b> (it's the usual form in American English): <em>She <b>has</b> green eyes. · I <b>have</b> a cold. · They <b>don't have</b> a car.</em></p>
 <p>For actions and experiences we use <b>have</b>, never <b>have got</b>: <em>have breakfast, have a bath, have a party, have fun, have problems with…</em> In this case <b>have</b> can also be continuous:</p>
 <ul><li><em>We<b>'re having</b> a barbecue — come and join us!</em></li></ul>
 <p>Questions and negatives: <em>Have you got…? / Do you have…?</em> (never <s>Do you have got…?</s>). In the past we use <b>had</b>.</p>`,
@@ -51,7 +52,8 @@ TESTDATA["cm2"] = {
       rule: `<p>We use the <b>past simple</b> with a finished time (<em>yesterday, last year, in 2019, ago, when I was…</em>) and in questions with <b>When…? What time…?</b>:</p>
 <ul><li><em>We <b>moved</b> here in 2015. · When <b>did</b> the match <b>finish</b>?</em></li></ul>
 <p>We use the <b>present perfect</b> for experiences (<em>ever, never</em>), for unfinished periods (<em>today, this week</em>) and with <b>for / since</b> when the situation continues now:</p>
-<ul><li><em><b>Have</b> you ever <b>been</b> to Malta? · She<b>'s worked</b> at the bank since March.</em></li></ul>`,
+<ul><li><em><b>Have</b> you ever <b>been</b> to Malta? · She<b>'s worked</b> at the bank since March.</em></li></ul>
+<p>With <b>for / since</b> we can also use the <b>present perfect continuous</b>: <em>She<b>'s been working</b> at the bank since March.</em></p>`,
       ex: [
         { type: "gap", rubric: "Complete the sentences with the past simple or the present perfect of the verbs in brackets.", it: "Scegli tra past simple e present perfect.", items: [
           { t: "I ___ (start) learning English when I was six.", a: ["started"] },

@@ -11,9 +11,9 @@ TESTDATA["cm10"] = {
     {
       n: 28, title: "When do I use take?",
       rule: `<ul><li><b>take</b> = move something away from where the speaker is; <b>bring</b> = move something to where the speaker is: <em><b>Take</b> this parcel to the post office. · Can you <b>bring</b> me a glass of water?</em></li>
-<li>We <b>take</b> a photo, an exam, a break, a seat (not <s>make</s>).</li>
-<li><b>take advantage of</b> = use an opportunity: <em>We <b>took advantage of</b> the sales.</em></li>
-<li><b>profit from</b> = gain money from something.</li>
+<li>We <b>take</b> a photo, an exam, a break, a seat (not <s>make</s>). We can also <b>have</b> a break and <b>do</b> an exam.</li>
+<li><b>take advantage of</b> = use an opportunity (also <b>make the most of</b>): <em>We <b>took advantage of</b> the sales.</em></li>
+<li><b>profit from</b> = gain money from something (also <b>benefit from</b>, <b>make a profit from</b>).</li>
 <li><b>take care of</b> = look after: <em>Who <b>takes care of</b> your plants?</em></li>
 <li><b>pay attention to</b> = concentrate on: <em>Nobody <b>paid attention to</b> the warning.</em></li></ul>`,
       ex: [
