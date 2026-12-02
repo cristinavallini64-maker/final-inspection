@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>False Friends — i falsi amici</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d0d; font-family: 'Nunito', sans-serif; color: #eee; }
+  .hero { background: #00CC44; padding: 40px 40px 32px; display: flex; align-items: center; gap: 26px; }
+  .hero-letter { font-family: 'Bebas Neue', sans-serif; font-size: 7rem; color: #000; line-height: 1; flex-shrink: 0; }
+  .hero-text h1 { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 3px; color: #000; }
+  .hero-text p { font-size: 1rem; color: #111; margin-top: 4px; font-weight: 900; text-transform: uppercase; }
+  .main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 60px; font-size: 1.05rem; }
+  .back { display: inline-block; color: #00CC44; font-weight: 900; text-decoration: none; margin-bottom: 24px; }
+  .back:hover { text-decoration: underline; }
+  .intro { background: #f4f1e8; color: #111; border-radius: 10px; padding: 18px 22px; line-height: 1.65; margin-bottom: 30px; }
+  .intro p + p { margin-top: 10px; }
+  .sec { margin-bottom: 34px; }
+  .sec h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; color: #00CC44; margin-bottom: 4px; }
+  .sec .what { color: #bbb; font-weight: 700; font-size: 0.95rem; margin-bottom: 14px; line-height: 1.5; }
+  .box { background: #f4f1e8; color: #111; border-radius: 10px; padding: 6px 20px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; padding: 11px 0; border-bottom: 1px solid #ddd6c4; line-height: 1.45; }
+  .row:last-child { border-bottom: none; }
+  .row.one { grid-template-columns: 1fr; }
+  .head { font-size: 0.78rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: #777; padding: 10px 0 4px; }
+  .en { font-weight: 900; }
+  .en b { color: #00862d; }
+  .it { color: #444; font-size: 0.93rem; }
+  .no { color: #999; font-style: italic; font-size: 0.93rem; }
+  .tag { display: inline-block; background: #111; color: #fff; border-radius: 6px; padding: 0 7px; font-size: 0.72rem; font-weight: 900; letter-spacing: 1px; margin-left: 6px; vertical-align: 2px; }
+  .tag.uk { background: #0057a8; } .tag.us { background: #b00020; }
+  .wrongx { color: #c00000; text-decoration: line-through; font-weight: 800; }
+  .tip { background: #1a1a1a; border-left: 6px solid #00CC44; border-radius: 8px; padding: 14px 18px; margin-top: 12px; line-height: 1.55; font-size: 0.97rem; }
+  .divider { height: 4px; border-radius: 4px; margin: 8px 0 30px; background: linear-gradient(90deg, #00CC44, #00E5FF, #FFFF00); }
+  .note { color: #999; font-weight: 700; font-size: 0.85rem; margin-top: 30px; line-height: 1.5; }
+  @media (max-width: 650px) {
+    .hero { padding: 26px 16px; gap: 16px; } .hero-letter { font-size: 4.5rem; } .hero-text h1 { font-size: 2.1rem; }
+    .row { grid-template-columns: 1fr; } .head.h2col { display: none; }
+  }
+  .itw { font-weight: 800; color: #a00000; }
+  .en2 { font-weight: 900; color: #00862d; }
+  .arrow { color: #777; font-weight: 900; margin: 0 4px; }
+  .search { width: 100%; font-family: 'Nunito', sans-serif; font-size: 1.05rem; padding: 10px 14px; border-radius: 10px; border: 2px solid #00CC44; background: #111; color: #eee; margin-bottom: 26px; }
+  .row.hide, .sec.hide { display: none; }
+  @media (max-width: 650px) { .row.head2 { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-letter">I</div>
+  <div class="hero-text"><h1>False Friends</h1><p>Parole inglesi che sembrano italiane ma vogliono dire altro</p></div>
+</div>
+
+<div class="main">
+  <a href="final-inspection.html" class="back">← Final Inspection</a>
+
+  <div class="intro">
+    <p>I <b>falsi amici</b> sono parole inglesi che assomigliano a parole italiane ma hanno un altro significato: <b>actually</b> non vuol dire "attualmente", ma "in realtà". All'esame B2 contano soprattutto nella <b>Use of English Part 1</b>, dove si sceglie tra parole dal significato vicino, e nel <b>Writing</b>, dove un falso amico cambia il senso della frase.</p>
+    <p>Per ogni parola trovi a sinistra che cosa vuol dire davvero in inglese e a destra, in rosso, la parola italiana che le somiglia, con la traduzione giusta in verde. Puoi cercare una parola nel riquadro qui sotto, in inglese o in italiano.</p>
+  </div>
+
+  <input class="search" id="q" type="search" placeholder="Cerca una parola (es. actually, libreria, pretend…)" autocomplete="off">
+
+<div class="sec"><h2>1 · Verbi</h2><div class="what">A sinistra la parola inglese e che cosa vuol dire davvero; a destra la parola italiana che le somiglia e come si dice in inglese.</div><div class="box">
+<div class="row head2"><div class="head">In inglese vuol dire</div><div class="head">Attenzione: l'italiano…</div></div>
+<div class="row" data-s="to pretend fingere pretendere to expect, to demand"><div><span class="en">to pretend</span> <span class="it">= fingere</span></div><div><span class="itw">pretendere</span> <span class="arrow">→</span> <span class="en2">to expect, to demand</span></div></div>
+<div class="row" data-s="to intend avere intenzione di intendere (voler dire) to mean"><div><span class="en">to intend</span> <span class="it">= avere intenzione di</span></div><div><span class="itw">intendere (voler dire)</span> <span class="arrow">→</span> <span class="en2">to mean</span></div></div>
+<div class="row" data-s="to realise / realize rendersi conto realizzare to carry out, to make, to achieve"><div><span class="en">to realise / realize</span> <span class="it">= rendersi conto</span></div><div><span class="itw">realizzare</span> <span class="arrow">→</span> <span class="en2">to carry out, to make, to achieve</span></div></div>
+<div class="row" data-s="to record registrare ricordare to remember"><div><span class="en">to record</span> <span class="it">= registrare</span></div><div><span class="itw">ricordare</span> <span class="arrow">→</span> <span class="en2">to remember</span></div></div>
+<div class="row" data-s="to resume riprendere (dopo una pausa) riassumere to summarise"><div><span class="en">to resume</span> <span class="it">= riprendere (dopo una pausa)</span></div><div><span class="itw">riassumere</span> <span class="arrow">→</span> <span class="en2">to summarise</span></div></div>
+<div class="row" data-s="to retire andare in pensione ritirare (un pacco, un documento) to collect, to pick up"><div><span class="en">to retire</span> <span class="it">= andare in pensione</span></div><div><span class="itw">ritirare (un pacco, un documento)</span> <span class="arrow">→</span> <span class="en2">to collect, to pick up</span></div></div>
+<div class="row" data-s="to attend frequentare, partecipare a attendere to wait for"><div><span class="en">to attend</span> <span class="it">= frequentare, partecipare a</span></div><div><span class="itw">attendere</span> <span class="arrow">→</span> <span class="en2">to wait for</span></div></div>
+<div class="row" data-s="to assist aiutare assistere a (essere presente) to attend, to watch, to witness"><div><span class="en">to assist</span> <span class="it">= aiutare</span></div><div><span class="itw">assistere a (essere presente)</span> <span class="arrow">→</span> <span class="en2">to attend, to watch, to witness</span></div></div>
+<div class="row" data-s="to demand esigere, pretendere domandare to ask"><div><span class="en">to demand</span> <span class="it">= esigere, pretendere</span></div><div><span class="itw">domandare</span> <span class="arrow">→</span> <span class="en2">to ask</span></div></div>
+<div class="row" data-s="to annoy infastidire annoiare to bore"><div><span class="en">to annoy</span> <span class="it">= infastidire</span></div><div><span class="itw">annoiare</span> <span class="arrow">→</span> <span class="en2">to bore</span></div></div>
+<div class="row" data-s="to argue litigare; sostenere (una tesi) arguire to deduce"><div><span class="en">to argue</span> <span class="it">= litigare; sostenere (una tesi)</span></div><div><span class="itw">arguire</span> <span class="arrow">→</span> <span class="en2">to deduce</span></div></div>
+<div class="row" data-s="to confront affrontare confrontare to compare"><div><span class="en">to confront</span> <span class="it">= affrontare</span></div><div><span class="itw">confrontare</span> <span class="arrow">→</span> <span class="en2">to compare</span></div></div>
+<div class="row" data-s="to discuss parlare di, esaminare discutere (litigare) to argue"><div><span class="en">to discuss</span> <span class="it">= parlare di, esaminare</span></div><div><span class="itw">discutere (litigare)</span> <span class="arrow">→</span> <span class="en2">to argue</span></div></div>
+<div class="row" data-s="to educate istruire educare (crescere con buone maniere) to bring up"><div><span class="en">to educate</span> <span class="it">= istruire</span></div><div><span class="itw">educare (crescere con buone maniere)</span> <span class="arrow">→</span> <span class="en2">to bring up</span></div></div>
+<div class="row" data-s="to accommodate ospitare, alloggiare accomodarsi to sit down, to make yourself comfortable"><div><span class="en">to accommodate</span> <span class="it">= ospitare, alloggiare</span></div><div><span class="itw">accomodarsi</span> <span class="arrow">→</span> <span class="en2">to sit down, to make yourself comfortable</span></div></div>
+<div class="row" data-s="to license autorizzare licenziare to fire, to dismiss, to sack"><div><span class="en">to license</span> <span class="it">= autorizzare</span></div><div><span class="itw">licenziare</span> <span class="arrow">→</span> <span class="en2">to fire, to dismiss, to sack</span></div></div>
+<div class="row" data-s="to occur accadere; venire in mente occorrere to be needed"><div><span class="en">to occur</span> <span class="it">= accadere; venire in mente</span></div><div><span class="itw">occorrere</span> <span class="arrow">→</span> <span class="en2">to be needed</span></div></div>
+<div class="row" data-s="to prove dimostrare provare to try, to try on"><div><span class="en">to prove</span> <span class="it">= dimostrare</span></div><div><span class="itw">provare</span> <span class="arrow">→</span> <span class="en2">to try, to try on</span></div></div>
+<div class="row" data-s="to rest riposare restare to stay"><div><span class="en">to rest</span> <span class="it">= riposare</span></div><div><span class="itw">restare</span> <span class="arrow">→</span> <span class="en2">to stay</span></div></div>
+<div class="row" data-s="to fabricate inventare, falsificare fabbricare to manufacture, to make"><div><span class="en">to fabricate</span> <span class="it">= inventare, falsificare</span></div><div><span class="itw">fabbricare</span> <span class="arrow">→</span> <span class="en2">to manufacture, to make</span></div></div>
+<div class="row" data-s="to injure ferire ingiuriare to insult"><div><span class="en">to injure</span> <span class="it">= ferire</span></div><div><span class="itw">ingiuriare</span> <span class="arrow">→</span> <span class="en2">to insult</span></div></div>
+<div class="row" data-s="to advertise fare pubblicità avvertire to warn"><div><span class="en">to advertise</span> <span class="it">= fare pubblicità</span></div><div><span class="itw">avvertire</span> <span class="arrow">→</span> <span class="en2">to warn</span></div></div>
+<div class="row" data-s="to attach allegare, fissare attaccare (assalire) to attack"><div><span class="en">to attach</span> <span class="it">= allegare, fissare</span></div><div><span class="itw">attaccare (assalire)</span> <span class="arrow">→</span> <span class="en2">to attack</span></div></div>
+<div class="row" data-s="to collect raccogliere, ritirare, collezionare collegare to connect"><div><span class="en">to collect</span> <span class="it">= raccogliere, ritirare, collezionare</span></div><div><span class="itw">collegare</span> <span class="arrow">→</span> <span class="en2">to connect</span></div></div>
+<div class="row" data-s="to dispose of sbarazzarsi di, smaltire disporre to arrange"><div><span class="en">to dispose of</span> <span class="it">= sbarazzarsi di, smaltire</span></div><div><span class="itw">disporre</span> <span class="arrow">→</span> <span class="en2">to arrange</span></div></div>
+<div class="row" data-s="to manifest rivelare, mostrare manifestare (protestare) to demonstrate, to protest"><div><span class="en">to manifest</span> <span class="it">= rivelare, mostrare</span></div><div><span class="itw">manifestare (protestare)</span> <span class="arrow">→</span> <span class="en2">to demonstrate, to protest</span></div></div>
+<div class="row" data-s="to patronise trattare con sufficienza patrocinare to support, to sponsor"><div><span class="en">to patronise</span> <span class="it">= trattare con sufficienza</span></div><div><span class="itw">patrocinare</span> <span class="arrow">→</span> <span class="en2">to support, to sponsor</span></div></div>
+<div class="row" data-s="to pass an exam superare un esame passare (sostenere) un esame to take / to sit an exam"><div><span class="en">to pass an exam</span> <span class="it">= superare un esame</span></div><div><span class="itw">passare (sostenere) un esame</span> <span class="arrow">→</span> <span class="en2">to take / to sit an exam</span></div></div>
+<div class="row" data-s="to control dominare, regolare, gestire controllare (verificare) to check"><div><span class="en">to control</span> <span class="it">= dominare, regolare, gestire</span></div><div><span class="itw">controllare (verificare)</span> <span class="arrow">→</span> <span class="en2">to check</span></div></div>
+</div></div>
+<div class="sec"><h2>2 · Nomi</h2><div class="what"></div><div class="box">
+<div class="row head2"><div class="head">In inglese vuol dire</div><div class="head">Attenzione: l'italiano…</div></div>
+<div class="row" data-s="argument litigio; tesi argomento topic, subject"><div><span class="en">argument</span> <span class="it">= litigio; tesi</span></div><div><span class="itw">argomento</span> <span class="arrow">→</span> <span class="en2">topic, subject</span></div></div>
+<div class="row" data-s="camera macchina fotografica camera room, bedroom"><div><span class="en">camera</span> <span class="it">= macchina fotografica</span></div><div><span class="itw">camera</span> <span class="arrow">→</span> <span class="en2">room, bedroom</span></div></div>
+<div class="row" data-s="library biblioteca libreria bookshop; bookcase"><div><span class="en">library</span> <span class="it">= biblioteca</span></div><div><span class="itw">libreria</span> <span class="arrow">→</span> <span class="en2">bookshop; bookcase</span></div></div>
+<div class="row" data-s="college istituto superiore, università collegio boarding school"><div><span class="en">college</span> <span class="it">= istituto superiore, università</span></div><div><span class="itw">collegio</span> <span class="arrow">→</span> <span class="en2">boarding school</span></div></div>
+<div class="row" data-s="factory fabbrica fattoria farm"><div><span class="en">factory</span> <span class="it">= fabbrica</span></div><div><span class="itw">fattoria</span> <span class="arrow">→</span> <span class="en2">farm</span></div></div>
+<div class="row" data-s="fabric tessuto fabbrica factory"><div><span class="en">fabric</span> <span class="it">= tessuto</span></div><div><span class="itw">fabbrica</span> <span class="arrow">→</span> <span class="en2">factory</span></div></div>
+<div class="row" data-s="parents genitori parenti relatives"><div><span class="en">parents</span> <span class="it">= genitori</span></div><div><span class="itw">parenti</span> <span class="arrow">→</span> <span class="en2">relatives</span></div></div>
+<div class="row" data-s="magazine rivista magazzino warehouse"><div><span class="en">magazine</span> <span class="it">= rivista</span></div><div><span class="itw">magazzino</span> <span class="arrow">→</span> <span class="en2">warehouse</span></div></div>
+<div class="row" data-s="lecture lezione universitaria, conferenza lettura reading"><div><span class="en">lecture</span> <span class="it">= lezione universitaria, conferenza</span></div><div><span class="itw">lettura</span> <span class="arrow">→</span> <span class="en2">reading</span></div></div>
+<div class="row" data-s="novel romanzo novella short story"><div><span class="en">novel</span> <span class="it">= romanzo</span></div><div><span class="itw">novella</span> <span class="arrow">→</span> <span class="en2">short story</span></div></div>
+<div class="row" data-s="romance storia d&#x27;amore romanzo novel"><div><span class="en">romance</span> <span class="it">= storia d&#x27;amore</span></div><div><span class="itw">romanzo</span> <span class="arrow">→</span> <span class="en2">novel</span></div></div>
+<div class="row" data-s="notice avviso, cartello notizia news"><div><span class="en">notice</span> <span class="it">= avviso, cartello</span></div><div><span class="itw">notizia</span> <span class="arrow">→</span> <span class="en2">news</span></div></div>
+<div class="row" data-s="confidence fiducia (in sé stessi) confidenza familiarity; a secret"><div><span class="en">confidence</span> <span class="it">= fiducia (in sé stessi)</span></div><div><span class="itw">confidenza</span> <span class="arrow">→</span> <span class="en2">familiarity; a secret</span></div></div>
+<div class="row" data-s="conference convegno, congresso conferenza lecture, talk"><div><span class="en">conference</span> <span class="it">= convegno, congresso</span></div><div><span class="itw">conferenza</span> <span class="arrow">→</span> <span class="en2">lecture, talk</span></div></div>
+<div class="row" data-s="education istruzione educazione (buone maniere) manners, upbringing"><div><span class="en">education</span> <span class="it">= istruzione</span></div><div><span class="itw">educazione (buone maniere)</span> <span class="arrow">→</span> <span class="en2">manners, upbringing</span></div></div>
+<div class="row" data-s="firm ditta, azienda firma signature"><div><span class="en">firm</span> <span class="it">= ditta, azienda</span></div><div><span class="itw">firma</span> <span class="arrow">→</span> <span class="en2">signature</span></div></div>
+<div class="row" data-s="occasion occasione (evento, ricorrenza) occasione (affare, opportunità) bargain; opportunity, chance"><div><span class="en">occasion</span> <span class="it">= occasione (evento, ricorrenza)</span></div><div><span class="itw">occasione (affare, opportunità)</span> <span class="arrow">→</span> <span class="en2">bargain; opportunity, chance</span></div></div>
+<div class="row" data-s="pavement marciapiede pavimento floor"><div><span class="en">pavement</span> <span class="it">= marciapiede</span></div><div><span class="itw">pavimento</span> <span class="arrow">→</span> <span class="en2">floor</span></div></div>
+<div class="row" data-s="stamp francobollo; timbro stampa press; print"><div><span class="en">stamp</span> <span class="it">= francobollo; timbro</span></div><div><span class="itw">stampa</span> <span class="arrow">→</span> <span class="en2">press; print</span></div></div>
+<div class="row" data-s="rumour voce, diceria rumore noise"><div><span class="en">rumour</span> <span class="it">= voce, diceria</span></div><div><span class="itw">rumore</span> <span class="arrow">→</span> <span class="en2">noise</span></div></div>
+<div class="row" data-s="addiction dipendenza addizione addition"><div><span class="en">addiction</span> <span class="it">= dipendenza</span></div><div><span class="itw">addizione</span> <span class="arrow">→</span> <span class="en2">addition</span></div></div>
+<div class="row" data-s="agenda ordine del giorno agenda diary"><div><span class="en">agenda</span> <span class="it">= ordine del giorno</span></div><div><span class="itw">agenda</span> <span class="arrow">→</span> <span class="en2">diary</span></div></div>
+<div class="row" data-s="canteen mensa cantina cellar"><div><span class="en">canteen</span> <span class="it">= mensa</span></div><div><span class="itw">cantina</span> <span class="arrow">→</span> <span class="en2">cellar</span></div></div>
+<div class="row" data-s="cartoon cartone animato; vignetta cartone cardboard"><div><span class="en">cartoon</span> <span class="it">= cartone animato; vignetta</span></div><div><span class="itw">cartone</span> <span class="arrow">→</span> <span class="en2">cardboard</span></div></div>
+<div class="row" data-s="commodity merce, materia prima comodità comfort, convenience"><div><span class="en">commodity</span> <span class="it">= merce, materia prima</span></div><div><span class="itw">comodità</span> <span class="arrow">→</span> <span class="en2">comfort, convenience</span></div></div>
+<div class="row" data-s="complexion carnagione complessione build, physique"><div><span class="en">complexion</span> <span class="it">= carnagione</span></div><div><span class="itw">complessione</span> <span class="arrow">→</span> <span class="en2">build, physique</span></div></div>
+<div class="row" data-s="convenience comodità convenienza good value"><div><span class="en">convenience</span> <span class="it">= comodità</span></div><div><span class="itw">convenienza</span> <span class="arrow">→</span> <span class="en2">good value</span></div></div>
+<div class="row" data-s="delusion illusione, convinzione sbagliata delusione disappointment"><div><span class="en">delusion</span> <span class="it">= illusione, convinzione sbagliata</span></div><div><span class="itw">delusione</span> <span class="arrow">→</span> <span class="en2">disappointment</span></div></div>
+<div class="row" data-s="disgrace vergogna, disonore disgrazia misfortune; accident"><div><span class="en">disgrace</span> <span class="it">= vergogna, disonore</span></div><div><span class="itw">disgrazia</span> <span class="arrow">→</span> <span class="en2">misfortune; accident</span></div></div>
+<div class="row" data-s="editor redattore, curatore editore publisher"><div><span class="en">editor</span> <span class="it">= redattore, curatore</span></div><div><span class="itw">editore</span> <span class="arrow">→</span> <span class="en2">publisher</span></div></div>
+<div class="row" data-s="estate tenuta, proprietà estate summer"><div><span class="en">estate</span> <span class="it">= tenuta, proprietà</span></div><div><span class="itw">estate</span> <span class="arrow">→</span> <span class="en2">summer</span></div></div>
+<div class="row" data-s="fame fama fame hunger"><div><span class="en">fame</span> <span class="it">= fama</span></div><div><span class="itw">fame</span> <span class="arrow">→</span> <span class="en2">hunger</span></div></div>
+<div class="row" data-s="ingenuity ingegnosità ingenuità naivety"><div><span class="en">ingenuity</span> <span class="it">= ingegnosità</span></div><div><span class="itw">ingenuità</span> <span class="arrow">→</span> <span class="en2">naivety</span></div></div>
+<div class="row" data-s="injury ferita, lesione ingiuria insult"><div><span class="en">injury</span> <span class="it">= ferita, lesione</span></div><div><span class="itw">ingiuria</span> <span class="arrow">→</span> <span class="en2">insult</span></div></div>
+<div class="row" data-s="lunatic pazzo lunatico (di umore variabile) moody"><div><span class="en">lunatic</span> <span class="it">= pazzo</span></div><div><span class="itw">lunatico (di umore variabile)</span> <span class="arrow">→</span> <span class="en2">moody</span></div></div>
+<div class="row" data-s="mansion villa, palazzo signorile mansione task, duty"><div><span class="en">mansion</span> <span class="it">= villa, palazzo signorile</span></div><div><span class="itw">mansione</span> <span class="arrow">→</span> <span class="en2">task, duty</span></div></div>
+<div class="row" data-s="patent brevetto patente driving licence"><div><span class="en">patent</span> <span class="it">= brevetto</span></div><div><span class="itw">patente</span> <span class="arrow">→</span> <span class="en2">driving licence</span></div></div>
+<div class="row" data-s="petrol benzina petrolio oil, crude oil"><div><span class="en">petrol</span> <span class="it">= benzina</span></div><div><span class="itw">petrolio</span> <span class="arrow">→</span> <span class="en2">oil, crude oil</span></div></div>
+<div class="row" data-s="phrase espressione, locuzione frase sentence"><div><span class="en">phrase</span> <span class="it">= espressione, locuzione</span></div><div><span class="itw">frase</span> <span class="arrow">→</span> <span class="en2">sentence</span></div></div>
+<div class="row" data-s="preservative conservante preservativo condom"><div><span class="en">preservative</span> <span class="it">= conservante</span></div><div><span class="itw">preservativo</span> <span class="arrow">→</span> <span class="en2">condom</span></div></div>
+<div class="row" data-s="recipe ricetta (di cucina) ricetta (del medico) prescription"><div><span class="en">recipe</span> <span class="it">= ricetta (di cucina)</span></div><div><span class="itw">ricetta (del medico)</span> <span class="arrow">→</span> <span class="en2">prescription</span></div></div>
+<div class="row" data-s="receipt scontrino, ricevuta ricetta recipe; prescription"><div><span class="en">receipt</span> <span class="it">= scontrino, ricevuta</span></div><div><span class="itw">ricetta</span> <span class="arrow">→</span> <span class="en2">recipe; prescription</span></div></div>
+<div class="row" data-s="record disco; primato; documento ricordo memory; souvenir"><div><span class="en">record</span> <span class="it">= disco; primato; documento</span></div><div><span class="itw">ricordo</span> <span class="arrow">→</span> <span class="en2">memory; souvenir</span></div></div>
+<div class="row" data-s="report relazione, rapporto scritto; pagella rapporto (tra persone) relationship"><div><span class="en">report</span> <span class="it">= relazione, rapporto scritto; pagella</span></div><div><span class="itw">rapporto (tra persone)</span> <span class="arrow">→</span> <span class="en2">relationship</span></div></div>
+<div class="row" data-s="retribution punizione, castigo retribuzione pay, salary"><div><span class="en">retribution</span> <span class="it">= punizione, castigo</span></div><div><span class="itw">retribuzione</span> <span class="arrow">→</span> <span class="en2">pay, salary</span></div></div>
+<div class="row" data-s="stage palcoscenico; fase stage (tirocinio) internship, work placement"><div><span class="en">stage</span> <span class="it">= palcoscenico; fase</span></div><div><span class="itw">stage (tirocinio)</span> <span class="arrow">→</span> <span class="en2">internship, work placement</span></div></div>
+<div class="row" data-s="sympathy compassione; condoglianze simpatia liking"><div><span class="en">sympathy</span> <span class="it">= compassione; condoglianze</span></div><div><span class="itw">simpatia</span> <span class="arrow">→</span> <span class="en2">liking</span></div></div>
+<div class="row" data-s="vacancy posto libero (di lavoro, in albergo) vacanza holiday"><div><span class="en">vacancy</span> <span class="it">= posto libero (di lavoro, in albergo)</span></div><div><span class="itw">vacanza</span> <span class="arrow">→</span> <span class="en2">holiday</span></div></div>
+<div class="row" data-s="vest canottiera (uk); gilet (us) veste dress, robe"><div><span class="en">vest</span> <span class="it">= canottiera (UK); gilet (US)</span></div><div><span class="itw">veste</span> <span class="arrow">→</span> <span class="en2">dress, robe</span></div></div>
+<div class="row" data-s="costume costume (teatro, carnevale) costume da bagno swimsuit"><div><span class="en">costume</span> <span class="it">= costume (teatro, carnevale)</span></div><div><span class="itw">costume da bagno</span> <span class="arrow">→</span> <span class="en2">swimsuit</span></div></div>
+<div class="row" data-s="discussion discussione (confronto di idee) discussione (litigio) argument, quarrel"><div><span class="en">discussion</span> <span class="it">= discussione (confronto di idee)</span></div><div><span class="itw">discussione (litigio)</span> <span class="arrow">→</span> <span class="en2">argument, quarrel</span></div></div>
+<div class="row" data-s="prospect prospettiva (per il futuro) prospetto table, chart; leaflet"><div><span class="en">prospect</span> <span class="it">= prospettiva (per il futuro)</span></div><div><span class="itw">prospetto</span> <span class="arrow">→</span> <span class="en2">table, chart; leaflet</span></div></div>
+<div class="row" data-s="box scatola box (per l&#x27;auto) garage"><div><span class="en">box</span> <span class="it">= scatola</span></div><div><span class="itw">box (per l&#x27;auto)</span> <span class="arrow">→</span> <span class="en2">garage</span></div></div>
+</div></div>
+<div class="sec"><h2>3 · Aggettivi</h2><div class="what"></div><div class="box">
+<div class="row head2"><div class="head">In inglese vuol dire</div><div class="head">Attenzione: l'italiano…</div></div>
+<div class="row" data-s="actual reale, effettivo attuale current, present"><div><span class="en">actual</span> <span class="it">= reale, effettivo</span></div><div><span class="itw">attuale</span> <span class="arrow">→</span> <span class="en2">current, present</span></div></div>
+<div class="row" data-s="brave coraggioso bravo good, clever, skilled"><div><span class="en">brave</span> <span class="it">= coraggioso</span></div><div><span class="itw">bravo</span> <span class="arrow">→</span> <span class="en2">good, clever, skilled</span></div></div>
+<div class="row" data-s="comprehensive completo, esauriente comprensivo understanding"><div><span class="en">comprehensive</span> <span class="it">= completo, esauriente</span></div><div><span class="itw">comprensivo</span> <span class="arrow">→</span> <span class="en2">understanding</span></div></div>
+<div class="row" data-s="convenient comodo, pratico conveniente cheap, good value"><div><span class="en">convenient</span> <span class="it">= comodo, pratico</span></div><div><span class="itw">conveniente</span> <span class="arrow">→</span> <span class="en2">cheap, good value</span></div></div>
+<div class="row" data-s="eventual finale eventuale possible"><div><span class="en">eventual</span> <span class="it">= finale</span></div><div><span class="itw">eventuale</span> <span class="arrow">→</span> <span class="en2">possible</span></div></div>
+<div class="row" data-s="sensible ragionevole, assennato sensibile sensitive"><div><span class="en">sensible</span> <span class="it">= ragionevole, assennato</span></div><div><span class="itw">sensibile</span> <span class="arrow">→</span> <span class="en2">sensitive</span></div></div>
+<div class="row" data-s="sympathetic comprensivo, solidale simpatico nice, friendly"><div><span class="en">sympathetic</span> <span class="it">= comprensivo, solidale</span></div><div><span class="itw">simpatico</span> <span class="arrow">→</span> <span class="en2">nice, friendly</span></div></div>
+<div class="row" data-s="terrific fantastico terrificante terrifying"><div><span class="en">terrific</span> <span class="it">= fantastico</span></div><div><span class="itw">terrificante</span> <span class="arrow">→</span> <span class="en2">terrifying</span></div></div>
+<div class="row" data-s="morbid morboso, macabro morbido soft"><div><span class="en">morbid</span> <span class="it">= morboso, macabro</span></div><div><span class="itw">morbido</span> <span class="arrow">→</span> <span class="en2">soft</span></div></div>
+<div class="row" data-s="gentle delicato, mite gentile kind"><div><span class="en">gentle</span> <span class="it">= delicato, mite</span></div><div><span class="itw">gentile</span> <span class="arrow">→</span> <span class="en2">kind</span></div></div>
+<div class="row" data-s="fastidious pignolo, schizzinoso fastidioso annoying"><div><span class="en">fastidious</span> <span class="it">= pignolo, schizzinoso</span></div><div><span class="itw">fastidioso</span> <span class="arrow">→</span> <span class="en2">annoying</span></div></div>
+<div class="row" data-s="educated istruito, colto educato polite, well-mannered"><div><span class="en">educated</span> <span class="it">= istruito, colto</span></div><div><span class="itw">educato</span> <span class="arrow">→</span> <span class="en2">polite, well-mannered</span></div></div>
+<div class="row" data-s="large grande largo wide"><div><span class="en">large</span> <span class="it">= grande</span></div><div><span class="itw">largo</span> <span class="arrow">→</span> <span class="en2">wide</span></div></div>
+<div class="row" data-s="casual informale; occasionale casuale random; accidental"><div><span class="en">casual</span> <span class="it">= informale; occasionale</span></div><div><span class="itw">casuale</span> <span class="arrow">→</span> <span class="en2">random; accidental</span></div></div>
+<div class="row" data-s="grand grandioso, maestoso grande big, large"><div><span class="en">grand</span> <span class="it">= grandioso, maestoso</span></div><div><span class="itw">grande</span> <span class="arrow">→</span> <span class="en2">big, large</span></div></div>
+<div class="row" data-s="ingenious ingegnoso ingenuo naive"><div><span class="en">ingenious</span> <span class="it">= ingegnoso</span></div><div><span class="itw">ingenuo</span> <span class="arrow">→</span> <span class="en2">naive</span></div></div>
+<div class="row" data-s="miserable infelice, triste; (tempo) brutto miserabile wretched; despicable"><div><span class="en">miserable</span> <span class="it">= infelice, triste; (tempo) brutto</span></div><div><span class="itw">miserabile</span> <span class="arrow">→</span> <span class="en2">wretched; despicable</span></div></div>
+<div class="row" data-s="preoccupied assorto, distratto preoccupato worried"><div><span class="en">preoccupied</span> <span class="it">= assorto, distratto</span></div><div><span class="itw">preoccupato</span> <span class="arrow">→</span> <span class="en2">worried</span></div></div>
+<div class="row" data-s="suggestive allusivo suggestivo evocative, atmospheric"><div><span class="en">suggestive</span> <span class="it">= allusivo</span></div><div><span class="itw">suggestivo</span> <span class="arrow">→</span> <span class="en2">evocative, atmospheric</span></div></div>
+<div class="row" data-s="confident sicuro di sé confidente confidant (nome)"><div><span class="en">confident</span> <span class="it">= sicuro di sé</span></div><div><span class="itw">confidente</span> <span class="arrow">→</span> <span class="en2">confidant (nome)</span></div></div>
+<div class="row" data-s="crude grezzo; volgare crudo raw"><div><span class="en">crude</span> <span class="it">= grezzo; volgare</span></div><div><span class="itw">crudo</span> <span class="arrow">→</span> <span class="en2">raw</span></div></div>
+<div class="row" data-s="disposable usa e getta disponibile available"><div><span class="en">disposable</span> <span class="it">= usa e getta</span></div><div><span class="itw">disponibile</span> <span class="arrow">→</span> <span class="en2">available</span></div></div>
+<div class="row" data-s="effective efficace effettivo actual, real"><div><span class="en">effective</span> <span class="it">= efficace</span></div><div><span class="itw">effettivo</span> <span class="arrow">→</span> <span class="en2">actual, real</span></div></div>
+<div class="row" data-s="genial cordiale geniale brilliant"><div><span class="en">genial</span> <span class="it">= cordiale</span></div><div><span class="itw">geniale</span> <span class="arrow">→</span> <span class="en2">brilliant</span></div></div>
+<div class="row" data-s="consistent coerente, costante consistente substantial; thick"><div><span class="en">consistent</span> <span class="it">= coerente, costante</span></div><div><span class="itw">consistente</span> <span class="arrow">→</span> <span class="en2">substantial; thick</span></div></div>
+<div class="row" data-s="notorious famigerato notorio well-known"><div><span class="en">notorious</span> <span class="it">= famigerato</span></div><div><span class="itw">notorio</span> <span class="arrow">→</span> <span class="en2">well-known</span></div></div>
+<div class="row" data-s="annoyed infastidito annoiato bored"><div><span class="en">annoyed</span> <span class="it">= infastidito</span></div><div><span class="itw">annoiato</span> <span class="arrow">→</span> <span class="en2">bored</span></div></div>
+</div></div>
+<div class="sec"><h2>4 · Avverbi</h2><div class="what">Pochi ma insidiosi: sono tra i più frequenti negli esercizi di scelta multipla.</div><div class="box">
+<div class="row head2"><div class="head">In inglese vuol dire</div><div class="head">Attenzione: l'italiano…</div></div>
+<div class="row" data-s="actually in realtà attualmente currently, at the moment"><div><span class="en">actually</span> <span class="it">= in realtà</span></div><div><span class="itw">attualmente</span> <span class="arrow">→</span> <span class="en2">currently, at the moment</span></div></div>
+<div class="row" data-s="eventually alla fine, infine eventualmente if necessary, possibly"><div><span class="en">eventually</span> <span class="it">= alla fine, infine</span></div><div><span class="itw">eventualmente</span> <span class="arrow">→</span> <span class="en2">if necessary, possibly</span></div></div>
+<div class="row" data-s="definitely sicuramente, senza dubbio definitivamente for good, permanently"><div><span class="en">definitely</span> <span class="it">= sicuramente, senza dubbio</span></div><div><span class="itw">definitivamente</span> <span class="arrow">→</span> <span class="en2">for good, permanently</span></div></div>
+<div class="row" data-s="sensibly con buon senso sensibilmente considerably, noticeably"><div><span class="en">sensibly</span> <span class="it">= con buon senso</span></div><div><span class="itw">sensibilmente</span> <span class="arrow">→</span> <span class="en2">considerably, noticeably</span></div></div>
+<div class="row" data-s="casually in modo informale, con disinvoltura casualmente by chance"><div><span class="en">casually</span> <span class="it">= in modo informale, con disinvoltura</span></div><div><span class="itw">casualmente</span> <span class="arrow">→</span> <span class="en2">by chance</span></div></div>
+</div></div>
+<div class="sec"><h2>5 · Nell'inglese tecnico</h2><div class="what">Parole che si incontrano in elettronica, energia e mondo del lavoro.</div><div class="box">
+<div class="row head2"><div class="head">In inglese vuol dire</div><div class="head">Attenzione: l'italiano…</div></div>
+<div class="row" data-s="tension tensione (nervosa o meccanica) tensione (elettrica) voltage"><div><span class="en">tension</span> <span class="it">= tensione (nervosa o meccanica)</span></div><div><span class="itw">tensione (elettrica)</span> <span class="arrow">→</span> <span class="en2">voltage</span></div></div>
+<div class="row" data-s="pile mucchio, pila (di oggetti) pila (elettrica) battery"><div><span class="en">pile</span> <span class="it">= mucchio, pila (di oggetti)</span></div><div><span class="itw">pila (elettrica)</span> <span class="arrow">→</span> <span class="en2">battery</span></div></div>
+<div class="row" data-s="plant impianto, stabilimento; pianta pianta (disegno di un edificio) plan, floor plan"><div><span class="en">plant</span> <span class="it">= impianto, stabilimento; pianta</span></div><div><span class="itw">pianta (disegno di un edificio)</span> <span class="arrow">→</span> <span class="en2">plan, floor plan</span></div></div>
+<div class="row" data-s="conductor conduttore; direttore d&#x27;orchestra; controllore conduttore (di un programma) presenter, host"><div><span class="en">conductor</span> <span class="it">= conduttore; direttore d&#x27;orchestra; controllore</span></div><div><span class="itw">conduttore (di un programma)</span> <span class="arrow">→</span> <span class="en2">presenter, host</span></div></div>
+<div class="row" data-s="to collect raccogliere collegare to connect"><div><span class="en">to collect</span> <span class="it">= raccogliere</span></div><div><span class="itw">collegare</span> <span class="arrow">→</span> <span class="en2">to connect</span></div></div>
+<div class="row" data-s="fabric tessuto fabbrica factory"><div><span class="en">fabric</span> <span class="it">= tessuto</span></div><div><span class="itw">fabbrica</span> <span class="arrow">→</span> <span class="en2">factory</span></div></div>
+<div class="row" data-s="patent brevetto patente driving licence"><div><span class="en">patent</span> <span class="it">= brevetto</span></div><div><span class="itw">patente</span> <span class="arrow">→</span> <span class="en2">driving licence</span></div></div>
+<div class="row" data-s="petrol benzina petrolio oil, crude oil"><div><span class="en">petrol</span> <span class="it">= benzina</span></div><div><span class="itw">petrolio</span> <span class="arrow">→</span> <span class="en2">oil, crude oil</span></div></div>
+<div class="row" data-s="magazine rivista magazzino warehouse, storeroom"><div><span class="en">magazine</span> <span class="it">= rivista</span></div><div><span class="itw">magazzino</span> <span class="arrow">→</span> <span class="en2">warehouse, storeroom</span></div></div>
+<div class="row" data-s="to control regolare, gestire controllare (verificare) to check"><div><span class="en">to control</span> <span class="it">= regolare, gestire</span></div><div><span class="itw">controllare (verificare)</span> <span class="arrow">→</span> <span class="en2">to check</span></div></div>
+<div class="row" data-s="stage fase (di un processo) stage internship, work placement"><div><span class="en">stage</span> <span class="it">= fase (di un processo)</span></div><div><span class="itw">stage</span> <span class="arrow">→</span> <span class="en2">internship, work placement</span></div></div>
+</div></div>
+<div class="sec"><h2>6 · Parole “inglesi” dell'italiano</h2><div class="what">In italiano usiamo queste parole inglesi con un significato che in inglese non hanno. A destra c'è come si dice davvero.</div><div class="box">
+<div class="row head2"><div class="head">In italiano diciamo</div><div class="head">In inglese si dice</div></div>
+<div class="row" data-s="smoking dinner jacket (uk), tuxedo (us)"><div><span class="itw">smoking</span></div><div><span class="en2">dinner jacket (UK), tuxedo (US)</span></div></div>
+<div class="row" data-s="box (per l&#x27;auto) garage"><div><span class="itw">box (per l&#x27;auto)</span></div><div><span class="en2">garage</span></div></div>
+<div class="row" data-s="golf (maglione) jumper, cardigan"><div><span class="itw">golf (maglione)</span></div><div><span class="en2">jumper, cardigan</span></div></div>
+<div class="row" data-s="mister (allenatore) coach, manager"><div><span class="itw">mister (allenatore)</span></div><div><span class="en2">coach, manager</span></div></div>
+<div class="row" data-s="footing jogging"><div><span class="itw">footing</span></div><div><span class="en2">jogging</span></div></div>
+<div class="row" data-s="autostop hitchhiking"><div><span class="itw">autostop</span></div><div><span class="en2">hitchhiking</span></div></div>
+<div class="row" data-s="slip pants, briefs"><div><span class="itw">slip</span></div><div><span class="en2">pants, briefs</span></div></div>
+<div class="row" data-s="beauty case vanity case, toiletry bag"><div><span class="itw">beauty case</span></div><div><span class="en2">vanity case, toiletry bag</span></div></div>
+<div class="row" data-s="camping campsite"><div><span class="itw">camping</span></div><div><span class="en2">campsite</span></div></div>
+<div class="row" data-s="happy end happy ending"><div><span class="itw">happy end</span></div><div><span class="en2">happy ending</span></div></div>
+<div class="row" data-s="water toilet"><div><span class="itw">water</span></div><div><span class="en2">toilet</span></div></div>
+<div class="row" data-s="night nightclub"><div><span class="itw">night</span></div><div><span class="en2">nightclub</span></div></div>
+<div class="row" data-s="spot (pubblicità) advert, commercial"><div><span class="itw">spot (pubblicità)</span></div><div><span class="en2">advert, commercial</span></div></div>
+<div class="row" data-s="pullman coach"><div><span class="itw">pullman</span></div><div><span class="en2">coach</span></div></div>
+<div class="row" data-s="flipper pinball machine"><div><span class="itw">flipper</span></div><div><span class="en2">pinball machine</span></div></div>
+<div class="row" data-s="basket basketball"><div><span class="itw">basket</span></div><div><span class="en2">basketball</span></div></div>
+<div class="row" data-s="parking car park (uk), parking lot (us)"><div><span class="itw">parking</span></div><div><span class="en2">car park (UK), parking lot (US)</span></div></div>
+<div class="row" data-s="ticket (sanitario) prescription charge"><div><span class="itw">ticket (sanitario)</span></div><div><span class="en2">prescription charge</span></div></div>
+<div class="row" data-s="body (indumento) bodysuit"><div><span class="itw">body (indumento)</span></div><div><span class="en2">bodysuit</span></div></div>
+<div class="row" data-s="trench trench coat"><div><span class="itw">trench</span></div><div><span class="en2">trench coat</span></div></div>
+<div class="row" data-s="smart working remote working, working from home"><div><span class="itw">smart working</span></div><div><span class="en2">remote working, working from home</span></div></div>
+<div class="row" data-s="jolly (carta) joker"><div><span class="itw">jolly (carta)</span></div><div><span class="en2">joker</span></div></div>
+<div class="row" data-s="toast toasted sandwich"><div><span class="itw">toast</span></div><div><span class="en2">toasted sandwich</span></div></div>
+<div class="row" data-s="stage internship, work placement"><div><span class="itw">stage</span></div><div><span class="en2">internship, work placement</span></div></div>
+</div></div>
+
+  <div class="note" id="none" style="display:none">Nessuna parola trovata.</div>
+  <div class="note">Fonti di riferimento: R. Ferguson, <i>Italian False Friends</i> (University of Toronto Press); dizionari Oxford e Cambridge.</div>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q');
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase(), any=false;
+    document.querySelectorAll('.sec').forEach(function(s){
+      var vis=0;
+      s.querySelectorAll('.row[data-s]').forEach(function(r){
+        var ok=!t||r.getAttribute('data-s').indexOf(t)>=0;
+        r.classList.toggle('hide',!ok); if(ok)vis++;
+      });
+      s.classList.toggle('hide',vis===0); if(vis)any=true;
+    });
+    document.getElementById('none').style.display=any?'none':'block';
+  });
+})();
+</script>
+</body>
+</html>
