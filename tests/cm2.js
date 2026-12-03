@@ -17,15 +17,15 @@ TESTDATA["cm2"] = {
 <ul><li><em>We<b>'re having</b> a barbecue — come and join us!</em></li></ul>
 <p>Questions and negatives: <em>Have you got…? / Do you have…?</em> (never <s>Do you have got…?</s>). In the past we use <b>had</b>.</p>`,
       ex: [
-        { type: "gap", rubric: "Complete the sentences with the correct form of have or have got.", it: "Tra parentesi c'è sempre solo have: decidi tu se serve have o have got, e mettilo nella forma corretta.", items: [
-          { t: "We ___ (have) lunch at the moment. Can I call you back?", a: ["are having", "'re having"] },
-          { t: "___ (you / have) a pen I could borrow?", a: ["Have you got", "Do you have"] },
-          { t: "My brother ___ (not / have) breakfast on weekdays. He's always in a hurry.", a: ["doesn't have", "does not have"] },
-          { t: "How often ___ (she / have) piano lessons?", a: ["does she have"] },
-          { t: "Sorry, I can't come. I ___ (have) a terrible cold.", a: ["'ve got", "have got", "have"] },
-          { t: "Last summer we ___ (have) a great time in Sicily.", a: ["had"] },
-          { t: "They ___ (not / have) a car, so they cycle everywhere.", a: ["haven't got", "have not got", "don't have", "do not have"] },
-          { t: "I often ___ (have) problems with this old laptop.", a: ["have"] }
+        { type: "gap", rubric: "Complete the sentences with the correct form of have or have got. The word in brackets is the subject.", it: "Decidi tu se serve have o have got e in quale forma: affermativa, negativa o interrogativa. La parola tra parentesi è il soggetto.", items: [
+          { t: "We ___ lunch at the moment. Can I call you back?", a: ["are having", "'re having"] },
+          { t: "___ (you) a pen I could borrow?", a: ["Have you got", "Do you have"] },
+          { t: "My brother ___ breakfast on weekdays: he's always in a hurry and leaves without eating.", a: ["doesn't have", "does not have"] },
+          { t: "How often ___ (she) piano lessons?", a: ["does she have"] },
+          { t: "Sorry, I can't come. I ___ a terrible cold.", a: ["'ve got", "have got", "have"] },
+          { t: "Last summer we ___ a great time in Sicily.", a: ["had"] },
+          { t: "They ___ a car, so they cycle everywhere.", a: ["haven't got", "have not got", "don't have", "do not have"] },
+          { t: "I often ___ problems with this old laptop.", a: ["have"] }
         ]},
         { type: "fix", rubric: FIX, it: FIX_IT, items: [
           { t: "I [am having] two sisters and a brother.", a: ["have", "have got", "'ve got"] },
