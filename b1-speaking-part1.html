@@ -62,7 +62,11 @@
   .gram .good { color: #7be08a; font-weight: 900; }
   .gram .fix { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; }
   .gram .ok { color: #7be08a; font-weight: 800; }
-  #gramMsg { margin: 8px 0 0; }
+  .gram .wait { color: #bbb; }
+  .fixrow { display: flex; align-items: center; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+  .fixbtn { background: #FF0000; color: #000; border: none; border-radius: 16px; padding: 5px 14px; font-family: inherit; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; }
+  .fixbtn:disabled { opacity: 0.6; cursor: default; }
+  .fixrow .ainfo { margin: 0; }
   .qlist li .col { flex: 1; min-width: 0; }
   .qlist li .col .tx { display: block; padding-top: 4px; }
   .wr { flex-shrink: 0; background: #2e2e2e; color: #fff; border: none; border-radius: 17px; height: 34px; padding: 0 12px; cursor: pointer; font-family: inherit; font-weight: 900; font-size: 0.8rem; }
@@ -78,7 +82,7 @@
   .quiz .fb { font-weight: 900; margin-top: 10px; min-height: 1.5em; }
   .quiz .fb.ok { color: #8dffb0; } .quiz .fb.no { color: #ff8a8a; }
   .quiz .prog { color: #b5b5b5; font-weight: 700; font-size: 0.9rem; margin-left: auto; }
-  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo, .gram, #gramMsg { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
+  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo, .gram, .fixrow { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
   .hidden { display: none; }
   .foot { color: #777; font-size: 0.8rem; margin-top: 40px; font-style: italic; }
   @media (max-width: 650px) { .hero { padding: 24px 16px 20px; } .hero h1 { font-size: 2.1rem; } .w .i { font-size: 0.85rem; } }
@@ -133,10 +137,9 @@
     <div class="ttitle" id="tTitle"></div>
 
     <h2>Le domande</h2>
-    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Correggi le mie risposte</b> ricevi una correzione automatica di massima: se la risposta ha senso, se le parole sono giuste, gli errori di grammatica che si sentono. Non scrivere cognomi, indirizzi o numeri di telefono.</div>
+    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Correggi</b>, sotto ogni risposta, ricevi una correzione automatica di massima: se la risposta ha senso, se le parole sono giuste, gli errori di grammatica che si sentono. Non scrivere cognomi, indirizzi o numeri di telefono.</div>
     <ul class="qlist" id="qList"></ul>
-    <div class="tools"><button class="pill" id="btnGram" onclick="checkGrammar()">✓ Correggi le mie risposte</button><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
-    <div class="note hidden" id="gramMsg"></div>
+    <div class="tools"><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
 
     <div id="lexSection">
     <h2>Le parole che ti servono</h2>
@@ -202,13 +205,13 @@ function qItem(q){
   return '<li class="'+(tell?'tell':'')+'"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="'+esc(q)+'">🔊</button>'+
     '<div class="col"><span class="tx">'+esc(q)+'</span>'+
     '<textarea class="ans'+(a?'':' hidden')+'" data-q="'+esc(q)+'" oninput="typed(this)" spellcheck="false" lang="en" placeholder="Scrivi qui la tua risposta: risposta, motivo, esempio…">'+esc(a)+'</textarea>'+
-    '<div class="gram"></div>'+
-    '<div class="ainfo'+(a?'':' hidden')+'">'+words(a)+' parole</div></div>'+
+    '<div class="fixrow'+(a?'':' hidden')+'"><button class="fixbtn" onclick="fixOne(this)">✓ Correggi</button><span class="ainfo">'+words(a)+' parole</span></div>'+
+    '<div class="gram"></div></div>'+
     (tell?'<span class="tag2">2–3 frasi</span>':'')+
     '<button class="wr'+(a?' on has':'')+'" onclick="toggleWrite(this)">✎ Scrivi</button></li>';
 }
 function toggleWrite(btn){
-  const li = btn.closest('li'), ta = li.querySelector('.ans'), info = li.querySelector('.ainfo');
+  const li = btn.closest('li'), ta = li.querySelector('.ans'), info = li.querySelector('.fixrow');
   const open = ta.classList.toggle('hidden') === false;
   info.classList.toggle('hidden', !open);
   btn.classList.toggle('on', open);
@@ -226,40 +229,29 @@ function typed(ta){
 /* ---- correzione di massima delle risposte (senso, lessico, grammatica che si sente parlando).
    Una sola richiesta per tutte le risposte dell'argomento, al motore dei tutor del sito. ---- */
 const FIX_URL = 'https://tutor1.cristinavallini64.workers.dev/';
-let gramBusy = false, gramLast = 0;
-function gramSay(t){ const m = document.getElementById('gramMsg'); m.textContent = t || ''; m.classList.toggle('hidden', !t); }
-async function checkGrammar(){
-  if (gramBusy) return;
-  const tas = Array.from(document.querySelectorAll('#qList .ans')).filter(ta => ta.value.trim().split(/\s+/).length >= 2);
-  if (!tas.length) { gramSay('Scrivi prima almeno una risposta con ✎ Scrivi.'); return; }
-  if (Date.now() - gramLast < 8000) { gramSay('Aspetta qualche secondo prima di chiedere un\'altra correzione.'); return; }
-  const btn = document.getElementById('btnGram');
-  gramBusy = true; gramLast = Date.now(); btn.disabled = true; btn.textContent = 'Sto correggendo…'; gramSay('');
+/* una risposta alla volta: il pulsante «Correggi» sta sotto ogni risposta */
+async function fixOne(btn){
+  const li = btn.closest('li'), ta = li.querySelector('.ans'), box = li.querySelector('.gram');
+  const v = ta.value.trim();
+  if (btn.disabled) return;
+  if (v.split(/\s+/).filter(Boolean).length < 2) { box.innerHTML = '<span class="wait">Scrivi prima la tua risposta.</span>'; return; }
+  if (ta.dataset.done === v) return;               // già corretta e non modificata: niente nuova richiesta
+  btn.disabled = true; btn.textContent = 'Sto correggendo…'; box.innerHTML = '';
   try {
-    const items = tas.map(ta => ({ q: ta.dataset.q, a: ta.value.trim() }));
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 32000);
-    const r = await fetch(FIX_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'speaking_b1', items: items }), signal: ctl.signal });
+    const r = await fetch(FIX_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'speaking_b1', items: [{ q: ta.dataset.q, a: v }] }), signal: ctl.signal });
     clearTimeout(tm);
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !Array.isArray(j.correzioni)) throw new Error(j.error || 'errore');
-    let da = 0, saltate = 0;
-    tas.forEach((ta, i) => {
-      const c = j.correzioni.find(x => x && x.n === i + 1) || { ok: null };
-      const box = ta.closest('li').querySelector('.gram');
-      ta.classList.remove('hidden');
-      if (c.ok === true) { box.innerHTML = '<span class="ok">✓ Va bene così.</span>'; return; }
-      if (c.ok !== false) { saltate++; box.innerHTML = ''; return; }
-      da++;
-      box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
-        (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
-    });
-    gramSay((da ? (da === 1 ? 'Una risposta da sistemare: correggila tu nel riquadro, poi dilla ad alta voce. ' : da + ' risposte da sistemare: correggile tu nel riquadro, poi dille ad alta voce. ') : 'Nessuna correzione importante. ') +
-      (saltate ? 'Qualche risposta non è stata controllata: riprova tra poco. ' : '') +
-      'È una correzione automatica di massima (senso, parole, grammatica): l\'ortografia non conta.');
+    const c = r.ok && Array.isArray(j.correzioni) ? j.correzioni[0] : null;
+    if (!c || (c.ok !== true && c.ok !== false)) throw new Error('errore');
+    ta.dataset.done = v;
+    if (c.ok === true) box.innerHTML = '<span class="ok">✓ Va bene così. Adesso dilla ad alta voce senza guardare.</span>';
+    else box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
+      (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
   } catch (e) {
-    gramSay('La correzione in questo momento non risponde. Le tue risposte non sono perse: riprova tra poco.');
+    box.innerHTML = '<span class="wait">La correzione in questo momento non risponde. La tua risposta non è persa: riprova tra poco.</span>';
   } finally {
-    gramBusy = false; btn.disabled = false; btn.textContent = '✓ Correggi le mie risposte';
+    btn.disabled = false; btn.textContent = '✓ Correggi';
   }
 }
 function printAnswers(){
