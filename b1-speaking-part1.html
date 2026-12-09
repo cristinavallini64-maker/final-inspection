@@ -60,7 +60,7 @@
   .gram .gi { background: #0d0d0d; border-left: 4px solid #FF0000; border-radius: 6px; padding: 6px 10px; margin-top: 5px; }
   .gram .bad { color: #ff7b7b; text-decoration: line-through; font-weight: 800; }
   .gram .good { color: #7be08a; font-weight: 900; }
-  .gram .why { display: block; color: #aaa; font-size: 0.82rem; margin-top: 2px; }
+  .gram .fix { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; }
   .gram .ok { color: #7be08a; font-weight: 800; }
   #gramMsg { margin: 8px 0 0; }
   .qlist li .col { flex: 1; min-width: 0; }
@@ -133,9 +133,9 @@
     <div class="ttitle" id="tTitle"></div>
 
     <h2>Le domande</h2>
-    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Controlla la grammatica</b> il testo viene mandato a un correttore automatico (LanguageTool): non scrivere cognomi, indirizzi o numeri di telefono.</div>
+    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Correggi le mie risposte</b> ricevi una correzione automatica di massima: se la risposta ha senso, se le parole sono giuste, gli errori di grammatica che si sentono. Non scrivere cognomi, indirizzi o numeri di telefono.</div>
     <ul class="qlist" id="qList"></ul>
-    <div class="tools"><button class="pill" id="btnGram" onclick="checkGrammar()">✓ Controlla la grammatica</button><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
+    <div class="tools"><button class="pill" id="btnGram" onclick="checkGrammar()">✓ Correggi le mie risposte</button><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
     <div class="note hidden" id="gramMsg"></div>
 
     <div id="lexSection">
@@ -223,55 +223,43 @@ function typed(ta){
   li.querySelector('.wr').classList.toggle('has', !!v.trim());
   li.querySelector('.gram').innerHTML = '';
 }
-/* ---- controllo della grammatica (LanguageTool, a regole: niente IA).
-   Una sola richiesta per tutte le risposte dell'argomento. Ortografia, maiuscole e punteggiatura non contano. ---- */
-const LT_URL = 'https://api.languagetool.org/v2/check';
-const LT_SKIP = ['TYPOS','PUNCTUATION','CASING','TYPOGRAPHY','STYLE','REDUNDANCY','COMPOUNDING'];
+/* ---- correzione di massima delle risposte (senso, lessico, grammatica che si sente parlando).
+   Una sola richiesta per tutte le risposte dell'argomento, al motore dei tutor del sito. ---- */
+const FIX_URL = 'https://tutor1.cristinavallini64.workers.dev/';
 let gramBusy = false, gramLast = 0;
 function gramSay(t){ const m = document.getElementById('gramMsg'); m.textContent = t || ''; m.classList.toggle('hidden', !t); }
 async function checkGrammar(){
   if (gramBusy) return;
-  const tas = Array.from(document.querySelectorAll('#qList .ans')).filter(ta => ta.value.trim());
+  const tas = Array.from(document.querySelectorAll('#qList .ans')).filter(ta => ta.value.trim().split(/\s+/).length >= 2);
   if (!tas.length) { gramSay('Scrivi prima almeno una risposta con ✎ Scrivi.'); return; }
-  const wait = 8000 - (Date.now() - gramLast);
-  if (wait > 0) { gramSay('Aspetta qualche secondo prima di controllare di nuovo.'); return; }
-  const SEP = '\n\n'; let text = ''; const parts = [];
-  tas.forEach(ta => { const v = ta.value; parts.push({ ta: ta, start: text.length, end: text.length + v.length, found: [] }); text += v + SEP; });
+  if (Date.now() - gramLast < 8000) { gramSay('Aspetta qualche secondo prima di chiedere un\'altra correzione.'); return; }
   const btn = document.getElementById('btnGram');
-  gramBusy = true; gramLast = Date.now(); btn.disabled = true; btn.textContent = 'Controllo…'; gramSay('');
+  gramBusy = true; gramLast = Date.now(); btn.disabled = true; btn.textContent = 'Sto correggendo…'; gramSay('');
   try {
-    const body = new URLSearchParams({ text: text, language: 'en-GB', disabledCategories: LT_SKIP.join(',') });
-    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
-    const r = await fetch(LT_URL, { method: 'POST', body: body, signal: ctl.signal }); clearTimeout(tm);
-    if (r.status === 429) { gramSay('Troppi controlli insieme da questa rete. Aspetta un minuto e riprova.'); return; }
-    if (!r.ok) throw new Error('http ' + r.status);
-    const j = await r.json();
-    (j.matches || []).forEach(m => {
-      const cat = m.rule && m.rule.category ? m.rule.category.id : '';
-      const type = m.rule ? m.rule.issueType : '';
-      if (LT_SKIP.indexOf(cat) >= 0 || type === 'misspelling' || type === 'typographical' || type === 'style') return;
-      const p = parts.find(x => m.offset >= x.start && m.offset < x.end); if (p) p.found.push(m);
+    const items = tas.map(ta => ({ q: ta.dataset.q, a: ta.value.trim() }));
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 32000);
+    const r = await fetch(FIX_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'speaking_b1', items: items }), signal: ctl.signal });
+    clearTimeout(tm);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !Array.isArray(j.correzioni)) throw new Error(j.error || 'errore');
+    let da = 0, saltate = 0;
+    tas.forEach((ta, i) => {
+      const c = j.correzioni.find(x => x && x.n === i + 1) || { ok: null };
+      const box = ta.closest('li').querySelector('.gram');
+      ta.classList.remove('hidden');
+      if (c.ok === true) { box.innerHTML = '<span class="ok">✓ Va bene così.</span>'; return; }
+      if (c.ok !== false) { saltate++; box.innerHTML = ''; return; }
+      da++;
+      box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
+        (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
     });
-    let tot = 0;
-    parts.forEach(p => {
-      const box = p.ta.closest('li').querySelector('.gram');
-      p.ta.classList.remove('hidden');
-      if (!p.found.length) { box.innerHTML = '<span class="ok">Nessun errore di grammatica trovato.</span>'; return; }
-      tot += p.found.length;
-      box.innerHTML = p.found.map(m => {
-        const bad = text.substr(m.offset, m.length);
-        const fix = (m.replacements || []).slice(0, 2).map(x => x.value).filter(x => x !== undefined);
-        return '<div class="gi"><span class="bad">' + esc(bad) + '</span>' +
-          (fix.length ? ' → <span class="good">' + fix.map(f => esc(f || '(togli)')).join('</span> / <span class="good">') + '</span>' : '') +
-          '<span class="why">' + esc(m.message || '') + '</span></div>';
-      }).join('');
-    });
-    gramSay((tot ? 'Trovati ' + tot + (tot === 1 ? ' errore' : ' errori') + ': correggi e ricontrolla. ' : '') +
-      'Il controllo vede gli errori più chiari di grammatica, non tutti: non guarda ortografia e punteggiatura e non sa se hai risposto alla domanda.');
+    gramSay((da ? (da === 1 ? 'Una risposta da sistemare: correggila tu nel riquadro, poi dilla ad alta voce. ' : da + ' risposte da sistemare: correggile tu nel riquadro, poi dille ad alta voce. ') : 'Nessuna correzione importante. ') +
+      (saltate ? 'Qualche risposta non è stata controllata: riprova tra poco. ' : '') +
+      'È una correzione automatica di massima (senso, parole, grammatica): l\'ortografia non conta.');
   } catch (e) {
-    gramSay('Il controllo non risponde in questo momento. Riprova tra poco.');
+    gramSay('La correzione in questo momento non risponde. Le tue risposte non sono perse: riprova tra poco.');
   } finally {
-    gramBusy = false; btn.disabled = false; btn.textContent = '✓ Controlla la grammatica';
+    gramBusy = false; btn.disabled = false; btn.textContent = '✓ Correggi le mie risposte';
   }
 }
 function printAnswers(){
