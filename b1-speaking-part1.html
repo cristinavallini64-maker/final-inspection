@@ -56,6 +56,13 @@
   .ttitle small { display: block; font-family: 'Nunito', sans-serif; font-size: 1rem; letter-spacing: 0; color: #b5b5b5; font-weight: 700; }
   .ans { width: 100%; margin-top: 8px; background: #0d0d0d; color: #fff; border: 1px solid #444; border-radius: 8px; padding: 9px 11px; font-family: inherit; font-size: 1rem; line-height: 1.45; resize: vertical; min-height: 74px; }
   .ans:focus { outline: none; border-color: #FF0000; }
+  .gram { margin-top: 6px; font-size: 0.92rem; }
+  .gram .gi { background: #0d0d0d; border-left: 4px solid #FF0000; border-radius: 6px; padding: 6px 10px; margin-top: 5px; }
+  .gram .bad { color: #ff7b7b; text-decoration: line-through; font-weight: 800; }
+  .gram .good { color: #7be08a; font-weight: 900; }
+  .gram .why { display: block; color: #aaa; font-size: 0.82rem; margin-top: 2px; }
+  .gram .ok { color: #7be08a; font-weight: 800; }
+  #gramMsg { margin: 8px 0 0; }
   .qlist li .col { flex: 1; min-width: 0; }
   .qlist li .col .tx { display: block; padding-top: 4px; }
   .wr { flex-shrink: 0; background: #2e2e2e; color: #fff; border: none; border-radius: 17px; height: 34px; padding: 0 12px; cursor: pointer; font-family: inherit; font-weight: 900; font-size: 0.8rem; }
@@ -71,7 +78,7 @@
   .quiz .fb { font-weight: 900; margin-top: 10px; min-height: 1.5em; }
   .quiz .fb.ok { color: #8dffb0; } .quiz .fb.no { color: #ff8a8a; }
   .quiz .prog { color: #b5b5b5; font-weight: 700; font-size: 0.9rem; margin-left: auto; }
-  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
+  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo, .gram, #gramMsg { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
   .hidden { display: none; }
   .foot { color: #777; font-size: 0.8rem; margin-top: 40px; font-style: italic; }
   @media (max-width: 650px) { .hero { padding: 24px 16px 20px; } .hero h1 { font-size: 2.1rem; } .w .i { font-size: 0.85rem; } }
@@ -126,9 +133,10 @@
     <div class="ttitle" id="tTitle"></div>
 
     <h2>Le domande</h2>
-    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo.</div>
+    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Controlla la grammatica</b> il testo viene mandato a un correttore automatico (LanguageTool): non scrivere cognomi, indirizzi o numeri di telefono.</div>
     <ul class="qlist" id="qList"></ul>
-    <div class="tools"><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
+    <div class="tools"><button class="pill" id="btnGram" onclick="checkGrammar()">✓ Controlla la grammatica</button><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
+    <div class="note hidden" id="gramMsg"></div>
 
     <div id="lexSection">
     <h2>Le parole che ti servono</h2>
@@ -193,7 +201,8 @@ function qItem(q){
   const a = ANS[q] || '';
   return '<li class="'+(tell?'tell':'')+'"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="'+esc(q)+'">🔊</button>'+
     '<div class="col"><span class="tx">'+esc(q)+'</span>'+
-    '<textarea class="ans'+(a?'':' hidden')+'" data-q="'+esc(q)+'" oninput="typed(this)" placeholder="Scrivi qui la tua risposta: risposta, motivo, esempio…">'+esc(a)+'</textarea>'+
+    '<textarea class="ans'+(a?'':' hidden')+'" data-q="'+esc(q)+'" oninput="typed(this)" spellcheck="false" lang="en" placeholder="Scrivi qui la tua risposta: risposta, motivo, esempio…">'+esc(a)+'</textarea>'+
+    '<div class="gram"></div>'+
     '<div class="ainfo'+(a?'':' hidden')+'">'+words(a)+' parole</div></div>'+
     (tell?'<span class="tag2">2–3 frasi</span>':'')+
     '<button class="wr'+(a?' on has':'')+'" onclick="toggleWrite(this)">✎ Scrivi</button></li>';
@@ -212,6 +221,58 @@ function typed(ta){
   const li = ta.closest('li');
   li.querySelector('.ainfo').textContent = words(v) + ' parole';
   li.querySelector('.wr').classList.toggle('has', !!v.trim());
+  li.querySelector('.gram').innerHTML = '';
+}
+/* ---- controllo della grammatica (LanguageTool, a regole: niente IA).
+   Una sola richiesta per tutte le risposte dell'argomento. Ortografia, maiuscole e punteggiatura non contano. ---- */
+const LT_URL = 'https://api.languagetool.org/v2/check';
+const LT_SKIP = ['TYPOS','PUNCTUATION','CASING','TYPOGRAPHY','STYLE','REDUNDANCY','COMPOUNDING'];
+let gramBusy = false, gramLast = 0;
+function gramSay(t){ const m = document.getElementById('gramMsg'); m.textContent = t || ''; m.classList.toggle('hidden', !t); }
+async function checkGrammar(){
+  if (gramBusy) return;
+  const tas = Array.from(document.querySelectorAll('#qList .ans')).filter(ta => ta.value.trim());
+  if (!tas.length) { gramSay('Scrivi prima almeno una risposta con ✎ Scrivi.'); return; }
+  const wait = 8000 - (Date.now() - gramLast);
+  if (wait > 0) { gramSay('Aspetta qualche secondo prima di controllare di nuovo.'); return; }
+  const SEP = '\n\n'; let text = ''; const parts = [];
+  tas.forEach(ta => { const v = ta.value; parts.push({ ta: ta, start: text.length, end: text.length + v.length, found: [] }); text += v + SEP; });
+  const btn = document.getElementById('btnGram');
+  gramBusy = true; gramLast = Date.now(); btn.disabled = true; btn.textContent = 'Controllo…'; gramSay('');
+  try {
+    const body = new URLSearchParams({ text: text, language: 'en-GB', disabledCategories: LT_SKIP.join(',') });
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 12000);
+    const r = await fetch(LT_URL, { method: 'POST', body: body, signal: ctl.signal }); clearTimeout(tm);
+    if (r.status === 429) { gramSay('Troppi controlli insieme da questa rete. Aspetta un minuto e riprova.'); return; }
+    if (!r.ok) throw new Error('http ' + r.status);
+    const j = await r.json();
+    (j.matches || []).forEach(m => {
+      const cat = m.rule && m.rule.category ? m.rule.category.id : '';
+      const type = m.rule ? m.rule.issueType : '';
+      if (LT_SKIP.indexOf(cat) >= 0 || type === 'misspelling' || type === 'typographical' || type === 'style') return;
+      const p = parts.find(x => m.offset >= x.start && m.offset < x.end); if (p) p.found.push(m);
+    });
+    let tot = 0;
+    parts.forEach(p => {
+      const box = p.ta.closest('li').querySelector('.gram');
+      p.ta.classList.remove('hidden');
+      if (!p.found.length) { box.innerHTML = '<span class="ok">Nessun errore di grammatica trovato.</span>'; return; }
+      tot += p.found.length;
+      box.innerHTML = p.found.map(m => {
+        const bad = text.substr(m.offset, m.length);
+        const fix = (m.replacements || []).slice(0, 2).map(x => x.value).filter(x => x !== undefined);
+        return '<div class="gi"><span class="bad">' + esc(bad) + '</span>' +
+          (fix.length ? ' → <span class="good">' + fix.map(f => esc(f || '(togli)')).join('</span> / <span class="good">') + '</span>' : '') +
+          '<span class="why">' + esc(m.message || '') + '</span></div>';
+      }).join('');
+    });
+    gramSay((tot ? 'Trovati ' + tot + (tot === 1 ? ' errore' : ' errori') + ': correggi e ricontrolla. ' : '') +
+      'Il controllo vede gli errori più chiari di grammatica, non tutti: non guarda ortografia e punteggiatura e non sa se hai risposto alla domanda.');
+  } catch (e) {
+    gramSay('Il controllo non risponde in questo momento. Riprova tra poco.');
+  } finally {
+    gramBusy = false; btn.disabled = false; btn.textContent = '✓ Controlla la grammatica';
+  }
 }
 function printAnswers(){
   document.querySelectorAll('#qList .ans').forEach(ta => { if (ta.value.trim()) { ta.classList.remove('hidden'); ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 6) + 'px'; } });
