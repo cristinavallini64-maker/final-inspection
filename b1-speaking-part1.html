@@ -82,7 +82,7 @@
   .quiz .fb { font-weight: 900; margin-top: 10px; min-height: 1.5em; }
   .quiz .fb.ok { color: #8dffb0; } .quiz .fb.no { color: #ff8a8a; }
   .quiz .prog { color: #b5b5b5; font-weight: 700; font-size: 0.9rem; margin-left: auto; }
-  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo, .gram, .fixrow { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
+  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo, .gram, .fixrow, #gramMsg { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
   .hidden { display: none; }
   .foot { color: #777; font-size: 0.8rem; margin-top: 40px; font-style: italic; }
   @media (max-width: 650px) { .hero { padding: 24px 16px 20px; } .hero h1 { font-size: 2.1rem; } .w .i { font-size: 0.85rem; } }
@@ -137,9 +137,10 @@
     <div class="ttitle" id="tTitle"></div>
 
     <h2>Le domande</h2>
-    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Correggi</b>, sotto ogni risposta, ricevi una correzione automatica di massima: se la risposta ha senso, se le parole sono giuste, gli errori di grammatica che si sentono. Non scrivere cognomi, indirizzi o numeri di telefono.</div>
+    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo. Con <b>✓ Correggi</b>, sotto ogni risposta, oppure con <b>✓ Correggi tutte le risposte</b> in fondo, ricevi una correzione automatica di massima: se la risposta ha senso, se le parole sono giuste, gli errori di grammatica che si sentono. Non scrivere cognomi, indirizzi o numeri di telefono.</div>
     <ul class="qlist" id="qList"></ul>
-    <div class="tools"><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
+    <div class="tools"><button class="pill" id="btnFixAll" onclick="fixAll()">✓ Correggi tutte le risposte</button><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
+    <div class="note hidden" id="gramMsg"></div>
 
     <div id="lexSection">
     <h2>Le parole che ti servono</h2>
@@ -229,6 +230,47 @@ function typed(ta){
 /* ---- correzione di massima delle risposte (senso, lessico, grammatica che si sente parlando).
    Una sola richiesta per tutte le risposte dell'argomento, al motore dei tutor del sito. ---- */
 const FIX_URL = 'https://tutor1.cristinavallini64.workers.dev/';
+function showFix(ta, box, v, c){
+  ta.dataset.done = v;
+  if (c.ok === true) box.innerHTML = '<span class="ok">✓ Va bene così. Adesso dilla ad alta voce senza guardare.</span>';
+  else box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
+    (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
+}
+/* tutte le risposte dell'argomento in una sola richiesta (quelle già corrette e non modificate non vengono rimandate) */
+let allBusy = false;
+function allSay(t){ const m = document.getElementById('gramMsg'); m.textContent = t || ''; m.classList.toggle('hidden', !t); }
+async function fixAll(){
+  if (allBusy) return;
+  const scritte = Array.from(document.querySelectorAll('#qList .ans')).filter(ta => ta.value.trim().split(/\s+/).filter(Boolean).length >= 2);
+  if (!scritte.length) { allSay('Scrivi prima almeno una risposta con ✎ Scrivi.'); return; }
+  const tas = scritte.filter(ta => ta.dataset.done !== ta.value.trim());
+  if (!tas.length) { allSay('Le hai già fatte correggere tutte: se ne cambi una, la ricontrollo.'); return; }
+  const btn = document.getElementById('btnFixAll');
+  allBusy = true; btn.disabled = true; btn.textContent = 'Sto correggendo…'; allSay('');
+  try {
+    const vals = tas.map(ta => ta.value.trim());
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 32000);
+    const r = await fetch(FIX_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'speaking_b1', items: tas.map((ta, i) => ({ q: ta.dataset.q, a: vals[i] })) }), signal: ctl.signal });
+    clearTimeout(tm);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !Array.isArray(j.correzioni)) throw new Error('errore');
+    let da = 0, saltate = 0;
+    tas.forEach((ta, i) => {
+      const c = j.correzioni.find(x => x && x.n === i + 1);
+      const li = ta.closest('li');
+      if (!c || (c.ok !== true && c.ok !== false)) { saltate++; return; }
+      if (c.ok === false) da++;
+      ta.classList.remove('hidden'); li.querySelector('.fixrow').classList.remove('hidden');
+      showFix(ta, li.querySelector('.gram'), vals[i], c);
+    });
+    allSay((da ? (da === 1 ? 'Una risposta da sistemare: guarda la correzione sotto la risposta. ' : da + ' risposte da sistemare: guarda la correzione sotto ogni risposta. ') : 'Nessuna correzione importante. ') +
+      (saltate ? 'Qualche risposta non è stata controllata: premi di nuovo tra poco.' : ''));
+  } catch (e) {
+    allSay('La correzione in questo momento non risponde. Le tue risposte non sono perse: riprova tra poco.');
+  } finally {
+    allBusy = false; btn.disabled = false; btn.textContent = '✓ Correggi tutte le risposte';
+  }
+}
 /* una risposta alla volta: il pulsante «Correggi» sta sotto ogni risposta */
 async function fixOne(btn){
   const li = btn.closest('li'), ta = li.querySelector('.ans'), box = li.querySelector('.gram');
@@ -244,10 +286,7 @@ async function fixOne(btn){
     const j = await r.json().catch(() => ({}));
     const c = r.ok && Array.isArray(j.correzioni) ? j.correzioni[0] : null;
     if (!c || (c.ok !== true && c.ok !== false)) throw new Error('errore');
-    ta.dataset.done = v;
-    if (c.ok === true) box.innerHTML = '<span class="ok">✓ Va bene così. Adesso dilla ad alta voce senza guardare.</span>';
-    else box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
-      (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
+    showFix(ta, box, v, c);
   } catch (e) {
     box.innerHTML = '<span class="wait">La correzione in questo momento non risponde. La tua risposta non è persa: riprova tra poco.</span>';
   } finally {
