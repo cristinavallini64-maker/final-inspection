@@ -234,6 +234,8 @@ const FIX_URL = 'https://tutor1.cristinavallini64.workers.dev/';
 function showFix(ta, box, v, c){
   ta.dataset.done = v;
   if (c.ok === true) box.innerHTML = '<span class="ok">✓ Va bene così. Adesso dilla ad alta voce senza guardare.</span>';
+  // risposta fuori tema: va riscritta, quindi niente correzioni di lingua, solo l'avviso
+  else if (c.commento) box.innerHTML = '<div class="gi"><span>' + esc(c.commento) + '</span></div>';
   else box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
     (Array.isArray(c.errori) ? c.errori.map(e => '<span class="pair"><span class="bad">' + esc(e.sbagliato) + '</span> → <span class="good">' + esc(e.giusto) + '</span></span>').join('') : '') +
     (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
