@@ -60,6 +60,7 @@
   .gram .gi { background: #0d0d0d; border-left: 4px solid #FF0000; border-radius: 6px; padding: 6px 10px; margin-top: 5px; }
   .gram .bad { color: #ff7b7b; text-decoration: line-through; font-weight: 800; }
   .gram .good { color: #7be08a; font-weight: 900; }
+  .gram .pair { display: block; margin-top: 2px; }
   .gram .fix { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; }
   .gram .ok { color: #7be08a; font-weight: 800; }
   .gram .wait { color: #bbb; }
@@ -234,6 +235,7 @@ function showFix(ta, box, v, c){
   ta.dataset.done = v;
   if (c.ok === true) box.innerHTML = '<span class="ok">✓ Va bene così. Adesso dilla ad alta voce senza guardare.</span>';
   else box.innerHTML = '<div class="gi">' + (c.commento ? '<span>' + esc(c.commento) + '</span>' : '') +
+    (Array.isArray(c.errori) ? c.errori.map(e => '<span class="pair"><span class="bad">' + esc(e.sbagliato) + '</span> → <span class="good">' + esc(e.giusto) + '</span></span>').join('') : '') +
     (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
 }
 /* tutte le risposte dell'argomento in una sola richiesta (quelle già corrette e non modificate non vengono rimandate) */
