@@ -54,6 +54,24 @@
   .topnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; }
   .ttitle { font-family: 'Bebas Neue', sans-serif; font-size: 2.3rem; letter-spacing: 2px; color: #fff; line-height: 1.1; }
   .ttitle small { display: block; font-family: 'Nunito', sans-serif; font-size: 1rem; letter-spacing: 0; color: #b5b5b5; font-weight: 700; }
+  .ans { width: 100%; margin-top: 8px; background: #0d0d0d; color: #fff; border: 1px solid #444; border-radius: 8px; padding: 9px 11px; font-family: inherit; font-size: 1rem; line-height: 1.45; resize: vertical; min-height: 74px; }
+  .ans:focus { outline: none; border-color: #FF0000; }
+  .qlist li .col { flex: 1; min-width: 0; }
+  .qlist li .col .tx { display: block; padding-top: 4px; }
+  .wr { flex-shrink: 0; background: #2e2e2e; color: #fff; border: none; border-radius: 17px; height: 34px; padding: 0 12px; cursor: pointer; font-family: inherit; font-weight: 900; font-size: 0.8rem; }
+  .wr:hover, .wr.on { background: #FF0000; color: #000; }
+  .wr.has::after { content: " ✓"; }
+  .ainfo { color: #999; font-size: 0.8rem; margin-top: 3px; }
+  .quiz { background: #1a1a1a; border: 1px solid #333; border-left: 5px solid #FF0000; border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  .quiz .qit { font-size: 1.35rem; font-weight: 900; color: #fff; margin: 4px 0 10px; }
+  .quiz .qgr { color: #999; font-size: 0.82rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+  .quiz input { width: 100%; background: #0d0d0d; color: #fff; border: 2px solid #444; border-radius: 9px; padding: 10px 12px; font-family: inherit; font-size: 1.1rem; }
+  .quiz input:focus { outline: none; border-color: #FF0000; }
+  .quiz .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  .quiz .fb { font-weight: 900; margin-top: 10px; min-height: 1.5em; }
+  .quiz .fb.ok { color: #8dffb0; } .quiz .fb.no { color: #ff8a8a; }
+  .quiz .prog { color: #b5b5b5; font-weight: 700; font-size: 0.9rem; margin-left: auto; }
+  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
   .hidden { display: none; }
   .foot { color: #777; font-size: 0.8rem; margin-top: 40px; font-style: italic; }
   @media (max-width: 650px) { .hero { padding: 24px 16px 20px; } .hero h1 { font-size: 2.1rem; } .w .i { font-size: 0.85rem; } }
@@ -108,15 +126,30 @@
     <div class="ttitle" id="tTitle"></div>
 
     <h2>Le domande</h2>
-    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi.</div>
+    <div class="note">Rispondi ad alta voce: risposta, motivo, esempio. Le domande <b>Tell us about…</b> vogliono almeno due o tre frasi. Con <b>✎ Scrivi</b> puoi preparare la risposta per iscritto: resta salvata su questo dispositivo.</div>
     <ul class="qlist" id="qList"></ul>
+    <div class="tools"><button class="pill dark" onclick="printAnswers()">🖨 Stampa le mie risposte</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi dille ad alta voce senza guardare.</span></div>
 
+    <div id="lexSection">
     <h2>Le parole che ti servono</h2>
     <div class="tools">
+      <button class="pill" id="btnQuiz" onclick="startQuiz()">✎ Allenati a scriverle</button>
       <button class="pill dark" id="btnHide" onclick="toggleIt()">Nascondi l'italiano</button>
-      <span class="note" style="margin:0">Tocca una parola per ascoltarla. Con l'italiano nascosto, toccala per controllare se la sapevi.</span>
+      <span class="note" id="lexNote" style="margin:0">Tocca una parola per ascoltarla. Con l'italiano nascosto, toccala per controllare se la sapevi.</span>
+    </div>
+    <div class="quiz hidden" id="quiz">
+      <div class="qgr" id="zGroup"></div>
+      <div class="qit" id="zIt"></div>
+      <input id="zIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Scrivi in inglese…" onkeydown="if(event.key==='Enter')zEnter()">
+      <div class="fb" id="zFb"></div>
+      <div class="row">
+        <button class="pill" id="zBtn" onclick="zEnter()">Controlla</button>
+        <button class="pill dark" onclick="endQuiz()">Chiudi</button>
+        <span class="prog" id="zProg"></span>
+      </div>
     </div>
     <div id="groups"></div>
+    </div>
 
     <div class="topnav">
       <button class="pill dark" id="btnPrev" onclick="go(cur-1)">← Precedente</button>
@@ -149,9 +182,118 @@ function say(text){
   speechSynthesis.speak(u);
 }
 
+/* ---- risposte scritte: restano solo su questo dispositivo ---- */
+const SKEY = 'b1sp1_answers_v1';
+let ANS = {};
+try { ANS = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { ANS = {}; }
+function saveAns(){ try { localStorage.setItem(SKEY, JSON.stringify(ANS)); } catch (e) {} }
+function words(s){ const t = String(s||'').trim(); return t ? t.split(/\s+/).length : 0; }
 function qItem(q){
   const tell = /^Tell us about/i.test(q);
-  return '<li class="'+(tell?'tell':'')+'"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="'+esc(q)+'">🔊</button><span class="tx">'+esc(q)+'</span>'+(tell?'<span class="tag2">2–3 frasi</span>':'')+'</li>';
+  const a = ANS[q] || '';
+  return '<li class="'+(tell?'tell':'')+'"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="'+esc(q)+'">🔊</button>'+
+    '<div class="col"><span class="tx">'+esc(q)+'</span>'+
+    '<textarea class="ans'+(a?'':' hidden')+'" data-q="'+esc(q)+'" oninput="typed(this)" placeholder="Scrivi qui la tua risposta: risposta, motivo, esempio…">'+esc(a)+'</textarea>'+
+    '<div class="ainfo'+(a?'':' hidden')+'">'+words(a)+' parole</div></div>'+
+    (tell?'<span class="tag2">2–3 frasi</span>':'')+
+    '<button class="wr'+(a?' on has':'')+'" onclick="toggleWrite(this)">✎ Scrivi</button></li>';
+}
+function toggleWrite(btn){
+  const li = btn.closest('li'), ta = li.querySelector('.ans'), info = li.querySelector('.ainfo');
+  const open = ta.classList.toggle('hidden') === false;
+  info.classList.toggle('hidden', !open);
+  btn.classList.toggle('on', open);
+  if (open) ta.focus();
+}
+function typed(ta){
+  const q = ta.dataset.q, v = ta.value;
+  if (v.trim()) ANS[q] = v; else delete ANS[q];
+  saveAns();
+  const li = ta.closest('li');
+  li.querySelector('.ainfo').textContent = words(v) + ' parole';
+  li.querySelector('.wr').classList.toggle('has', !!v.trim());
+}
+function printAnswers(){
+  document.querySelectorAll('#qList .ans').forEach(ta => { if (ta.value.trim()) { ta.classList.remove('hidden'); ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 6) + 'px'; } });
+  window.print();
+}
+
+/* ---- allenamento: vedi l'italiano, scrivi l'inglese ---- */
+let Z = null;
+function zNorm(s){ return String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?;:…"«»()]/g,' ').replace(/\s+/g,' ').trim(); }
+function zAccept(en){
+  const out = new Set();
+  const add = s => { const n = zNorm(s); if (n) out.add(n); };
+  const both = s => { add(s.replace(/[()]/g,'')); add(s.replace(/\([^)]*\)/g,'')); };
+  both(en);
+  const parts = en.split(/\s+\/\s+/);
+  if (parts.length > 1) {
+    const first = parts[0].replace(/\([^)]*\)/g,'').trim().split(/\s+/);
+    parts.forEach((p, k) => {
+      both(p);
+      const w = p.replace(/\([^)]*\)/g,'').trim().split(/\s+/);
+      if (k > 0 && w.length < first.length) add(first.slice(0, first.length - w.length).concat(w).join(' '));
+    });
+  }
+  return out;
+}
+function startQuiz(){
+  const t = DATA.topics[cur]; const list = [];
+  t.g.forEach(g => g.w.forEach(w => { if (!/[…+]/.test(w[0])) list.push({ en: w[0], it: w[1], g: g.n }); }));
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  Z = { q: list, tot: list.length, ok: 0, wait: false, missed: new Set() };
+  document.getElementById('quiz').classList.remove('hidden');
+  document.getElementById('groups').classList.add('hidden');
+  document.getElementById('btnHide').classList.add('hidden');
+  document.getElementById('btnQuiz').classList.add('hidden');
+  document.getElementById('lexNote').classList.add('hidden');
+  zShow();
+}
+function endQuiz(){
+  Z = null;
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('groups').classList.remove('hidden');
+  document.getElementById('btnHide').classList.remove('hidden');
+  document.getElementById('btnQuiz').classList.remove('hidden');
+  document.getElementById('lexNote').classList.remove('hidden');
+}
+function zShow(){
+  const fb = document.getElementById('zFb'), inp = document.getElementById('zIn');
+  if (!Z.q.length) {
+    document.getElementById('zGroup').textContent = 'Finito';
+    document.getElementById('zIt').textContent = 'Hai scritto tutte le parole di questo argomento.';
+    fb.className = 'fb ok'; fb.textContent = Z.missed.size ? 'Da ripassare: ' + [...Z.missed].join(', ') : 'Tutte giuste al primo colpo.';
+    inp.classList.add('hidden'); document.getElementById('zBtn').classList.add('hidden');
+    document.getElementById('zProg').textContent = Z.tot + ' / ' + Z.tot;
+    return;
+  }
+  const c = Z.q[0];
+  inp.classList.remove('hidden'); document.getElementById('zBtn').classList.remove('hidden');
+  document.getElementById('zGroup').textContent = c.g;
+  document.getElementById('zIt').textContent = c.it;
+  inp.value = ''; inp.readOnly = false; fb.className = 'fb'; fb.textContent = '';
+  document.getElementById('zBtn').textContent = 'Controlla';
+  document.getElementById('zProg').textContent = Z.ok + ' / ' + Z.tot;
+  Z.wait = false; inp.focus();
+}
+function zEnter(){
+  if (!Z) return;
+  const fb = document.getElementById('zFb'), inp = document.getElementById('zIn');
+  if (Z.wait) { zShow(); return; }
+  if (!Z.q.length) return;
+  const c = Z.q[0];
+  if (!inp.value.trim()) return;
+  if (zAccept(c.en).has(zNorm(inp.value))) {
+    Z.q.shift(); Z.ok++;
+    fb.className = 'fb ok'; fb.textContent = '✓ ' + c.en;
+  } else {
+    Z.q.push(Z.q.shift()); Z.missed.add(c.en);
+    fb.className = 'fb no'; fb.textContent = '✗ Si dice: ' + c.en + ' — te la richiedo più avanti.';
+  }
+  say(c.en);
+  inp.readOnly = true; Z.wait = true;
+  document.getElementById('zBtn').textContent = 'Avanti';
+  document.getElementById('zProg').textContent = Z.ok + ' / ' + Z.tot;
 }
 function wItem(w){
   return '<button class="w" data-t="'+esc(w[0])+'" onclick="tapWord(this)"><span class="ic">🔊</span><span class="e">'+esc(w[0])+'</span><span class="i">'+esc(w[1])+'</span></button>';
@@ -183,6 +325,7 @@ function renderTopic(i){
 function show(i){
   cur = i;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (Z) endQuiz();
   const home = i < 0;
   document.getElementById('home').classList.toggle('hidden', !home);
   document.getElementById('topic').classList.toggle('hidden', home);
