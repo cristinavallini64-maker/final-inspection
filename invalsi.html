@@ -121,6 +121,8 @@
     .hero { padding: 28px 16px; gap: 16px; } .hero-letter { font-size: 4.5rem; } .hero-text h1 { font-size: 2.2rem; }
   }
 </style>
+<script>window.EF_TRACKER_ON=true;</script>
+<script src="https://cristinavallini64-maker.github.io/grammar-tutor/tracker.js"></script>
 </head>
 <body>
 
@@ -521,6 +523,12 @@ function finishTask() {
   const tb = document.getElementById('tbtn'); if (tb && cur.task.transcript) tb.style.display = 'inline-block';
   refreshAudio();
   storeBest(taskKey(cur.t, cur.sec, cur.task), score, keys.length);
+  if (window.EFTrack) {
+    const tot = keys.length, base = 'punteggio:INVALSI ' + (cur.t.title || cur.t.id) + ' · ' + cur.sec + ' · ' + (cur.task.title || ''), pc = x => tot ? Math.round(x / tot * 100) : 0;
+    EFTrack.event(base + ' [t1] (su ' + tot + ')', pc(n1));                              /* risposte giuste alla 1a correzione */
+    if (n2) EFTrack.event(base + ' [t2] (su ' + tot + ')', pc(n1 + n2));                  /* risposte giuste dopo il 2o tentativo */
+    EFTrack.event(base + ' (su ' + tot + ')', pc(score));                                  /* punteggio con i mezzi punti */
+  }
 }
 
 /* ---------- navigazione ----------

@@ -56,6 +56,8 @@
   .note { color: #999; font-weight: 700; font-size: 0.85rem; margin-top: 30px; }
   @media (max-width: 650px) { .hero { padding: 26px 16px; gap: 16px; } .hero-letter { font-size: 4.5rem; } .hero-text h1 { font-size: 2.1rem; } input.in.long { min-width: 180px; } }
 </style>
+<script>window.EF_TRACKER_ON=true;</script>
+<script src="https://cristinavallini64-maker.github.io/grammar-tutor/tracker.js"></script>
 </head>
 <body>
 <div class="hero">
@@ -231,6 +233,13 @@ function check(ei) {
   S.round = 2; btn.style.display = 'none'; document.getElementById('rst-' + ei).style.display = 'inline-block';
   out.textContent = `Punteggio: ${fmtPts(score)}/${ks.length}`;
   const { id, pageKey } = window._cur; storeBest(id + '|' + pageKey + '|' + ei, score, ks.length); showBest(ei);
+  if (window.EFTrack) {
+    const pg = window._cur.page, tot = ks.length, n1 = Object.keys(S.r1).length, pc = x => tot ? Math.round(x / tot * 100) : 0;
+    const base = 'punteggio:Common Mistakes ' + (pg.n ? 'Unit ' + pg.n + ' · ' + pg.title : pg.title) + ' · es. ' + (ei + 1);
+    EFTrack.event(base + ' [t1] (su ' + tot + ')', pc(n1));                               /* risposte giuste alla 1a correzione */
+    if (n1 < tot) EFTrack.event(base + ' [t2] (su ' + tot + ')', pc(n1 + (score - n1) * 2)); /* risposte giuste dopo il 2o tentativo */
+    EFTrack.event(base + ' (su ' + tot + ')', pc(score));                                  /* punteggio con i mezzi punti */
+  }
 }
 function resetEx(ei) {
   keysOf(ei).forEach(o => { const el = document.getElementById('in-' + o.k); el.disabled = false; el.value = ''; mark(o.k, '', ''); });
