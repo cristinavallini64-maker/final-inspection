@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking B1 · Part 2 — Final Inspection</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d0d; font-family: 'Nunito', sans-serif; color: #f2f2f2; line-height: 1.5; }
+  .hero { background: #FF0000; padding: 34px 40px 28px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 3px; color: #000; line-height: 1.05; }
+  .hero p { font-size: 1rem; color: #000; margin-top: 4px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; }
+  .main { max-width: 980px; margin: 0 auto; padding: 28px 16px 70px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .pill { display: inline-block; color: #000; font-weight: 900; text-decoration: none; font-size: 0.9rem; background: #FF0000; padding: 8px 20px; border-radius: 20px; text-transform: uppercase; border: none; cursor: pointer; font-family: inherit; }
+  .pill.dark { background: #2a2a2a; color: #fff; }
+  .pill:hover { filter: brightness(1.15); }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; letter-spacing: 2px; color: #FF0000; margin: 30px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  .note { color: #b5b5b5; font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+  .box { background: #1a1a1a; border: 1px solid #333; border-left: 5px solid #FF0000; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  .box p { margin-bottom: 8px; }
+  .box p:last-child { margin-bottom: 0; }
+  .box .q { font-weight: 900; color: #fff; }
+  .box .bad { color: #ff8a8a; font-style: italic; }
+  .box .good { color: #8dffb0; font-style: italic; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+  @media (max-width: 650px) { .grid { grid-template-columns: 1fr 1fr; } .tcard { padding: 12px 12px; } .tcard .en { font-size: 0.9rem; } }
+  .tcard { background: #FF0000; color: #000; border: none; border-radius: 14px; padding: 16px 18px; text-align: left; cursor: pointer; font-family: inherit; transition: transform 0.15s; box-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+  .tcard:hover { transform: translateY(-4px); }
+  .tcard .num { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; line-height: 1; opacity: 0.55; }
+  .tcard .en { font-weight: 900; font-size: 1.02rem; text-transform: uppercase; line-height: 1.25; margin-top: 4px; }
+  .tcard .itl { font-weight: 700; font-size: 0.85rem; margin-top: 3px; }
+  .qlist { list-style: none; }
+  .qlist li { display: flex; align-items: flex-start; gap: 10px; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; font-weight: 700; font-size: 1.02rem; }
+  .qlist li.tell { border-color: #FF0000; background: #241010; }
+  .qlist li .tag2 { flex-shrink: 0; font-size: 0.68rem; font-weight: 900; background: #FF0000; color: #000; border-radius: 6px; padding: 2px 7px; margin-top: 4px; text-transform: uppercase; }
+  .spk { flex-shrink: 0; background: #2e2e2e; color: #fff; border: none; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 1rem; line-height: 34px; text-align: center; }
+  .spk:hover { background: #FF0000; color: #000; }
+  .qlist li span.tx { flex: 1; padding-top: 4px; }
+  .group { margin-bottom: 18px; }
+  .gname { font-weight: 900; text-transform: uppercase; letter-spacing: 1px; font-size: 0.88rem; color: #fff; margin-bottom: 8px; }
+  .gname small { color: #999; font-weight: 700; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+  .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+  .w { display: flex; align-items: center; gap: 8px; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 9px; padding: 7px 10px; cursor: pointer; text-align: left; font-family: inherit; color: inherit; width: 100%; }
+  .w:hover { border-color: #FF0000; }
+  .w .e { font-weight: 900; color: #fff; }
+  .w .i { color: #b5b5b5; font-size: 0.92rem; margin-left: auto; text-align: right; }
+  .w .ic { opacity: 0.5; font-size: 0.8rem; flex-shrink: 0; }
+  body.hideit .w .i { visibility: hidden; }
+  body.hideit .w.show .i { visibility: visible; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 14px; }
+  .topnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; }
+  .ttitle { font-family: 'Bebas Neue', sans-serif; font-size: 2.3rem; letter-spacing: 2px; color: #fff; line-height: 1.1; }
+  .ttitle small { display: block; font-family: 'Nunito', sans-serif; font-size: 1rem; letter-spacing: 0; color: #b5b5b5; font-weight: 700; }
+  .ans { width: 100%; margin-top: 8px; background: #0d0d0d; color: #fff; border: 1px solid #444; border-radius: 8px; padding: 9px 11px; font-family: inherit; font-size: 1rem; line-height: 1.45; resize: vertical; min-height: 74px; }
+  .ans:focus { outline: none; border-color: #FF0000; }
+  .gram { margin-top: 6px; font-size: 0.92rem; }
+  .gram .gi { background: #0d0d0d; border-left: 4px solid #FF0000; border-radius: 6px; padding: 6px 10px; margin-top: 5px; }
+  .gram .bad { color: #ff7b7b; text-decoration: line-through; font-weight: 800; }
+  .gram .good { color: #7be08a; font-weight: 900; }
+  .gram .pair { display: block; margin-top: 2px; }
+  .gram .fix { display: flex; gap: 8px; align-items: flex-start; margin-top: 5px; }
+  .gram .ok { color: #7be08a; font-weight: 800; }
+  .gram .wait { color: #bbb; }
+  .fixrow { display: flex; align-items: center; gap: 12px; margin-top: 6px; flex-wrap: wrap; }
+  .fixbtn { background: #FF0000; color: #000; border: none; border-radius: 16px; padding: 5px 14px; font-family: inherit; font-weight: 900; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; }
+  .fixbtn:disabled { opacity: 0.6; cursor: default; }
+  .fixrow .ainfo { margin: 0; }
+  .qlist li .col { flex: 1; min-width: 0; }
+  .qlist li .col .tx { display: block; padding-top: 4px; }
+  .wr { flex-shrink: 0; background: #2e2e2e; color: #fff; border: none; border-radius: 17px; height: 34px; padding: 0 12px; cursor: pointer; font-family: inherit; font-weight: 900; font-size: 0.8rem; }
+  .wr:hover, .wr.on { background: #FF0000; color: #000; }
+  .wr.has::after { content: " ✓"; }
+  .ainfo { color: #999; font-size: 0.8rem; margin-top: 3px; }
+  .quiz { background: #1a1a1a; border: 1px solid #333; border-left: 5px solid #FF0000; border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  .quiz .qit { font-size: 1.35rem; font-weight: 900; color: #fff; margin: 4px 0 10px; }
+  .quiz .qgr { color: #999; font-size: 0.82rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+  .quiz input { width: 100%; background: #0d0d0d; color: #fff; border: 2px solid #444; border-radius: 9px; padding: 10px 12px; font-family: inherit; font-size: 1.1rem; }
+  .quiz input:focus { outline: none; border-color: #FF0000; }
+  .quiz .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  .quiz .fb { font-weight: 900; margin-top: 10px; min-height: 1.5em; }
+  .quiz .fb.ok { color: #8dffb0; } .quiz .fb.no { color: #ff8a8a; }
+  .quiz .prog { color: #b5b5b5; font-weight: 700; font-size: 0.9rem; margin-left: auto; }
+  @media print { .hero, .nav, .spk, .wr, .tools, .topnav, #lexSection, .foot, .ainfo, .gram, .fixrow, #gramMsg { display: none !important; } body { background: #fff; color: #000; } .qlist li { background: #fff !important; border: 1px solid #999 !important; color: #000; } .ans { display: block !important; background: #fff; color: #000; border: none; padding: 4px 0; resize: none; } .ttitle, .ttitle small, h2 { color: #000 !important; } .note { color: #333; } }
+  .hidden { display: none; }
+  .foot { color: #777; font-size: 0.8rem; margin-top: 40px; font-style: italic; }
+  @media (max-width: 650px) { .hero { padding: 24px 16px 20px; } .hero h1 { font-size: 2.1rem; } .w .i { font-size: 0.85rem; } }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  @media (max-width: 650px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+  .pcard { background: #1a1a1a; border: 2px solid #333; border-radius: 14px; padding: 0; overflow: hidden; cursor: pointer; font-family: inherit; color: #fff; text-align: left; transition: transform 0.15s; }
+  .pcard:hover { transform: translateY(-4px); border-color: #FF0000; }
+  .pcard img { display: block; width: 100%; height: 130px; object-fit: cover; }
+  .pcard .lab { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 1px; }
+  .pcard .lab small { font-family: 'Nunito', sans-serif; font-size: 0.75rem; font-weight: 900; color: #8dffb0; letter-spacing: 0; }
+  .photo { display: block; max-width: 100%; width: 720px; margin: 10px auto 6px; border-radius: 12px; border: 3px solid #333; background: #000; }
+  .timer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: #1a1a1a; border: 1px solid #333; border-left: 5px solid #FF0000; border-radius: 12px; padding: 12px 16px; margin: 12px 0 6px; }
+  .timer .clock { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; letter-spacing: 2px; min-width: 86px; color: #fff; line-height: 1; }
+  .timer .clock.end { color: #FF0000; }
+  .timer .bar { flex: 1; min-width: 140px; height: 12px; background: #333; border-radius: 6px; overflow: hidden; }
+  .timer .bar i { display: block; height: 100%; width: 0; background: #FF0000; transition: width 1s linear; }
+  .steps { list-style: none; counter-reset: st; }
+  .steps li { counter-increment: st; background: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 10px; padding: 9px 12px 9px 46px; margin-bottom: 7px; position: relative; font-weight: 700; }
+  .steps li::before { content: counter(st); position: absolute; left: 12px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: #FF0000; color: #000; font-weight: 900; text-align: center; line-height: 24px; font-size: 0.9rem; }
+  .steps li small { display: block; color: #8dffb0; font-style: italic; font-weight: 700; font-size: 0.93rem; }
+  .ans.big { min-height: 170px; display: block; }
+  @media print { .timer, .steps, .pgrid, #home, #wordsBox, #btnWords { display: none !important; } .photo { width: 320px; margin: 0 0 10px; border: 1px solid #999; } }
+</style>
+<script>window.EF_TRACKER_ON=true;</script>
+<script src="https://cristinavallini64-maker.github.io/grammar-tutor/tracker.js"></script>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Speaking B1 · Part 2</h1>
+  <p>Descrivi una foto per un minuto</p>
+</div>
+
+<div class="main">
+  <div class="nav">
+    <a class="pill" href="final-inspection.html">← Final Inspection</a>
+    <a class="pill dark" href="b1-speaking-part1.html">Part 1</a>
+    <button class="pill dark hidden" id="btnAll" onclick="go(-1)">Tutte le foto</button>
+  </div>
+
+  <!-- ============ PAGINA INIZIALE ============ -->
+  <div id="home">
+    <h2>Come funziona la Part 2</h2>
+    <div class="box">
+      <p>L'insegnante ti dà una fotografia e ti chiede di <b>dire che cosa vedi</b>. Parli <b>da solo per circa un minuto</b>: il compagno ascolta e poi tocca a lui con un'altra foto.</p>
+      <p>Devi <b>descrivere</b>, non raccontare una storia: di' quello che si vede davvero, con più dettagli possibile. Per le azioni si usa il <b>present continuous</b>: <i>She <b>is reading</b></i>, non <i>She reads</i>.</p>
+    </div>
+    <div class="box">
+      <p><b>I sei passi, sempre nello stesso ordine:</b></p>
+      <ol class="steps" style="margin-top:10px">
+        <li>Una frase generale: dove siamo e chi c'è.<small>This photo shows two friends at a bus stop.</small></li>
+        <li>Le persone: quante sono, età, aspetto.<small>On the left there is a tall boy with short dark hair.</small></li>
+        <li>Che cosa stanno facendo.<small>He is holding an umbrella and they are waiting for the bus.</small></li>
+        <li>I vestiti.<small>The girl is wearing a yellow jacket and jeans.</small></li>
+        <li>Gli oggetti e lo sfondo, dicendo dove sono.<small>In the background I can see some shops and a few cars.</small></li>
+        <li>Un'ipotesi: il tempo, il momento, come si sentono.<small>It's raining, so maybe it's autumn. They look bored.</small></li>
+      </ol>
+    </div>
+    <div class="box">
+      <p><b>Se ti manca una parola, non fermarti:</b> spiegala con altre parole. All'esame conta moltissimo.</p>
+      <p class="bad">✗ There is a… ehm… I don't know.</p>
+      <p class="good">✓ I don't know the word, but it's something you use when it rains.</p>
+    </div>
+
+    <h2>Scegli una foto</h2>
+    <div class="note">Per ogni foto: guardala, avvia il minuto e descrivila ad alta voce. Poi puoi scrivere la descrizione e farla correggere.</div>
+    <div class="pgrid" id="grid"></div>
+
+    <h2>Le parole per descrivere</h2>
+    <div class="tools">
+      <button class="pill" id="btnQuiz" onclick="startQuiz()">✎ Allenati a scriverle</button>
+      <button class="pill dark" id="btnHide" onclick="toggleIt()">Nascondi l'italiano</button>
+      <span class="note" id="lexNote" style="margin:0">Tocca una parola per ascoltarla. Con l'italiano nascosto, toccala per controllare se la sapevi.</span>
+    </div>
+    <div class="quiz hidden" id="quiz">
+      <div class="qgr" id="zGroup"></div>
+      <div class="qit" id="zIt"></div>
+      <input id="zIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Scrivi in inglese…" onkeydown="if(event.key==='Enter')zEnter()">
+      <div class="fb" id="zFb"></div>
+      <div class="row">
+        <button class="pill" id="zBtn" onclick="zEnter()">Controlla</button>
+        <button class="pill dark" onclick="endQuiz()">Chiudi</button>
+        <span class="prog" id="zProg"></span>
+      </div>
+    </div>
+    <div id="useful"></div>
+  </div>
+
+  <!-- ============ PAGINA DI UNA FOTO ============ -->
+  <div id="topic" class="hidden">
+    <div class="ttitle" id="tTitle"></div>
+    <img class="photo" id="pImg" src="" alt="">
+
+    <div class="timer">
+      <div class="clock" id="tClock">1:00</div>
+      <button class="pill" id="tBtn" onclick="tToggle()">▶ Avvia 1 minuto</button>
+      <div class="bar"><i id="tBar"></i></div>
+      <div class="note" id="tMsg" style="margin:0;flex-basis:100%"></div>
+    </div>
+
+    <h2>Che cosa dire</h2>
+    <ol class="steps">
+      <li>Where are they? Who can you see?</li>
+      <li>What are the people like? (age, hair…)</li>
+      <li>What are they doing?</li>
+      <li>What are they wearing?</li>
+      <li>What objects can you see? What is in the background?</li>
+      <li>What is the weather like? What time of day is it? How do they feel?</li>
+    </ol>
+    <div class="tools" style="margin-top:12px">
+      <button class="pill dark" id="btnWords" onclick="toggleWords()">Mostra le parole di questa foto</button>
+      <span class="note" style="margin:0">Prima prova senza: se una parola non la sai, spiegala con altre parole.</span>
+    </div>
+    <div id="wordsBox" class="hidden"></div>
+
+    <h2>Scrivi la descrizione</h2>
+    <div class="note">Dopo averla detta ad alta voce, scrivila qui: resta salvata su questo dispositivo. Con <b>✓ Correggi la descrizione</b> ricevi una correzione automatica di massima: se quello che dici corrisponde alla foto, se le parole sono giuste, gli errori di grammatica che si sentono. Non scrivere cognomi, indirizzi o numeri di telefono.</div>
+    <textarea class="ans big" id="dText" oninput="typed(this)" spellcheck="false" lang="en" placeholder="This photo shows…"></textarea>
+    <div class="fixrow"><button class="fixbtn" onclick="fixDesc(this)">✓ Correggi la descrizione</button><span class="ainfo" id="dInfo"></span></div>
+    <div class="gram" id="dGram"></div>
+    <div class="tools" style="margin-top:14px"><button class="pill dark" onclick="printDesc()">🖨 Stampa la mia descrizione</button><span class="note" style="margin:0">Ricorda: al test non si legge. Scrivi per preparare le idee, poi descrivi la foto senza guardare il testo.</span></div>
+
+    <div class="topnav">
+      <button class="pill dark" id="btnPrev" onclick="go(cur-1)">← Precedente</button>
+      <button class="pill dark" id="btnNext" onclick="go(cur+1)">Successiva →</button>
+    </div>
+  </div>
+
+  <div class="foot">Fotografie dai libri di prove d'esame usati in classe. Materiali predisposti a cura dell'insegnante utilizzando strumenti digitali avanzati.</div>
+</div>
+
+<script>
+const DATA = {"useful": [{"n": "Cominciare", "w": [["This photo shows…", "Questa foto mostra…"], ["In this photo I can see…", "In questa foto vedo…"], ["There is… / There are…", "C'è… / Ci sono…"], ["The photo was taken…", "La foto è stata scattata…"]]}, {"n": "Dove sono le cose", "w": [["on the left", "a sinistra"], ["on the right", "a destra"], ["in the middle", "al centro"], ["in the foreground", "in primo piano"], ["in the background", "sullo sfondo"], ["at the top", "in alto"], ["at the bottom", "in basso"], ["next to", "accanto a"], ["behind", "dietro"], ["in front of", "davanti a"], ["between", "tra (due cose)"], ["near", "vicino a"], ["on the wall", "sulla parete"], ["in the corner", "nell'angolo"]]}, {"n": "Il luogo e il tempo", "w": [["indoors", "al chiuso"], ["outdoors", "all'aperto"], ["at home", "a casa"], ["in the city", "in città"], ["in the countryside", "in campagna"], ["at the seaside", "al mare"], ["It's a sunny day.", "È una giornata di sole."], ["It's cloudy.", "È nuvoloso."], ["It's snowing.", "Nevica."], ["in the evening", "di sera"]]}, {"n": "Le persone", "w": [["a child / children", "un bambino / bambini"], ["a teenager", "un adolescente"], ["a young woman", "una giovane donna"], ["a middle-aged man", "un uomo di mezza età"], ["an elderly couple", "una coppia di anziani"], ["a group of friends", "un gruppo di amici"], ["long hair", "capelli lunghi"], ["short hair", "capelli corti"], ["curly hair", "capelli ricci"], ["straight hair", "capelli lisci"], ["blond hair", "capelli biondi"], ["dark hair", "capelli scuri"]]}, {"n": "I vestiti", "w": [["casual clothes", "vestiti informali"], ["smart clothes", "vestiti eleganti"], ["a jumper", "un maglione"], ["a shirt", "una camicia"], ["a T-shirt", "una maglietta"], ["a jacket", "una giacca"], ["trousers", "pantaloni"], ["a skirt", "una gonna"], ["a dress", "un vestito (da donna)"], ["trainers", "scarpe da ginnastica"], ["glasses", "occhiali"], ["striped", "a righe"], ["checked", "a quadretti"]]}, {"n": "Che cosa stanno facendo (present continuous)", "w": [["He is sitting", "È seduto"], ["She is standing", "È in piedi"], ["He is holding", "Tiene in mano"], ["She is looking at", "Sta guardando"], ["They are smiling", "Stanno sorridendo"], ["They are laughing", "Stanno ridendo"], ["She is talking to", "Sta parlando con"], ["He is wearing", "Indossa"], ["She is carrying", "Sta portando (in mano)"], ["They are having lunch", "Stanno pranzando"]]}, {"n": "Fare ipotesi", "w": [["They look happy.", "Sembrano felici."], ["He looks tired.", "Sembra stanco."], ["Maybe… / Perhaps…", "Forse…"], ["I think…", "Penso che…"], ["They are probably…", "Probabilmente sono…"], ["It might be…", "Potrebbe essere…"], ["It seems to be…", "Sembra essere…"], ["I'm not sure, but…", "Non sono sicuro, ma…"]]}, {"n": "Se non sai la parola", "w": [["It's a kind of…", "È un tipo di…"], ["It's something you use for…", "È una cosa che si usa per…"], ["It's like a…", "È come un…"], ["I don't know the word, but…", "Non so la parola, ma…"]]}], "photos": [{"img": "img/sp2-a1b.jpg", "d": "A family is having a meal outdoors, in a garden or on a terrace, on a sunny day. In the foreground on the left a girl seen from behind is taking a photo of them with a small camera. The family (a boy, an elderly man, a middle-aged woman, a man and a young woman) are sitting close together at a table, smiling and laughing at the camera and holding white cups. On the table there is a blue and white checked tablecloth, a bowl of salad, plates, and strawberries or tomatoes. Behind them there is a wall and a wooden fence.", "w": [["take a photo", "scattare una foto"], ["camera", "macchina fotografica"], ["relatives", "parenti"], ["grandfather", "nonno"], ["tablecloth", "tovaglia"], ["bowl", "ciotola"], ["cup", "tazza"], ["strawberries", "fragole"], ["fence", "recinto"], ["smile", "sorridere"]]}, {"img": "img/sp2-a1c.jpg", "d": "A young woman with long brown hair is sitting on an office chair with wheels and is looking at a big photo album, which she is holding open on her knees. She is wearing a white shirt and dark trousers. Next to her there is a white table with a bowl of yellow fruit (lemons or apples). The room is modern and bright, with a light floor. The photo was taken from above.", "w": [["photo album", "album di fotografie"], ["office chair", "sedia da ufficio"], ["wheels", "ruote"], ["knees", "ginocchia"], ["turn the page", "girare la pagina"], ["bowl of fruit", "ciotola di frutta"], ["lemon", "limone"], ["memories", "ricordi"], ["bright", "luminoso"], ["from above", "dall'alto"]]}, {"img": "img/sp2-a2b.jpg", "d": "A woman and a little girl are playing in the snow in a garden, next to a big snowman on the left. It is snowing or they are throwing snow into the air, and they are laughing. The snowman has a black hat, a carrot nose, a red scarf and a broom. The woman is kneeling; she is wearing a red hat, a brown winter jacket and gloves. The girl is wearing a light blue snowsuit, a dark woollen hat, a scarf and gloves. It is winter and everything is white.", "w": [["snowman", "pupazzo di neve"], ["snowflakes", "fiocchi di neve"], ["broom", "scopa"], ["carrot", "carota"], ["scarf", "sciarpa"], ["gloves", "guanti"], ["woollen hat", "berretto di lana"], ["throw", "lanciare"], ["kneel", "inginocchiarsi"], ["laugh", "ridere"]]}, {"img": "img/sp2-a2c.jpg", "d": "A seaside town on a hot sunny day with a blue sky. On the left, on the seafront, a lot of people, many of them elderly, are sitting in blue and white striped deckchairs, relaxing and sunbathing. There are blue railings in the middle. On the right, lower down, there is a path where people are walking and a big beach with a few people, and the sea. In the background there are buildings, hotels and parked cars. There are some signs and a string of lights above.", "w": [["seaside town", "località di mare"], ["seafront", "lungomare"], ["deckchair", "sedia a sdraio"], ["sunbathe", "prendere il sole"], ["railings", "ringhiera"], ["beach", "spiaggia"], ["elderly people", "persone anziane"], ["sign", "cartello"], ["crowded", "affollato"], ["go for a walk", "fare una passeggiata"]]}, {"img": "img/sp2-a3b.jpg", "d": "A woman with long blond hair, seen from behind, is sitting at a desk in a big busy office. She is talking on the phone and looking at four computer screens full of numbers, tables and data. She is wearing a white shirt. On the desk there are a telephone, a keyboard, a headset, a plastic cup and some papers. In the background there are other desks and people working. She probably works in a bank or in finance.", "w": [["screen", "schermo"], ["desk", "scrivania"], ["keyboard", "tastiera"], ["be on the phone", "essere al telefono"], ["headset", "cuffie con microfono"], ["plastic cup", "bicchiere di plastica"], ["data", "dati"], ["from behind", "di spalle"], ["busy", "indaffarato"], ["office worker", "impiegato/a"]]}, {"img": "img/sp2-a3c.jpg", "d": "An outdoor food market. Several women are cooking and serving hot food at a stall. The woman in the foreground has long dark hair; she is wearing an apron and blue plastic gloves, holding a spoon and smiling. On the table there are big round pans full of food: curry, rice, noodles and vegetables, and some lids. The tablecloth is colourful and checked. Behind the women there is a blue and white striped cover. Other women in aprons are working in the background.", "w": [["market stall", "bancarella"], ["street food", "cibo di strada"], ["apron", "grembiule"], ["pan", "padella / pentola"], ["lid", "coperchio"], ["rice", "riso"], ["noodles", "spaghetti orientali"], ["spoon", "cucchiaio"], ["serve", "servire"], ["customer", "cliente"]]}, {"img": "img/sp2-a4b.jpg", "d": "A mother and her young daughter are sitting together on a white sofa on the right, in a bright living room, watching television. Their legs are stretched out and their feet are on a wooden coffee table. On the left there is a big flat-screen TV. In the middle there is a fireplace with a large mirror above it. There are also a plant, a lamp, some magazines on the coffee table and a wooden floor. The walls are white. They look relaxed.", "w": [["living room", "soggiorno"], ["sofa", "divano"], ["fireplace", "camino"], ["mirror", "specchio"], ["coffee table", "tavolino"], ["lamp", "lampada"], ["wooden floor", "pavimento di legno"], ["magazine", "rivista"], ["relaxed", "rilassato"], ["cosy", "accogliente"]]}, {"img": "img/sp2-a4c.jpg", "d": "Two young women or girls are talking in a bedroom, perhaps a student's room. One is sitting on the bed: she has dark hair in a ponytail, glasses, a black top and grey shorts. The other, on the left, is sitting on a chair and is wearing a black jacket and brown trousers. On the bed there are a laptop, pillows and a teddy bear. The walls are covered with photos, posters and a map of the world. On the right there is a chest of drawers with a lamp. There is a striped rug on the floor.", "w": [["bedroom", "camera da letto"], ["laptop", "computer portatile"], ["pillow", "cuscino (del letto)"], ["teddy bear", "orsacchiotto"], ["map of the world", "cartina del mondo"], ["chest of drawers", "cassettiera"], ["rug", "tappeto"], ["wall", "parete"], ["chat", "chiacchierare"], ["roommate", "compagna di stanza"]]}, {"img": "img/sp2-a4d.jpg", "d": "A father and his two daughters are preparing a meal together in a kitchen. The father, on the left, is wearing a red and blue striped jumper and is cutting vegetables with a knife. The younger girl, in the middle, has her hair in two ponytails and is mixing a salad in a big bowl with two spoons. The older girl, on the right, is wearing a yellow jumper and is turning round and smiling. On the worktop there are tomatoes, carrots, a cucumber and lettuce. Behind them there are dark wooden cupboards and a microwave. They look happy.", "w": [["chop", "tagliare a pezzi"], ["knife", "coltello"], ["mix", "mescolare"], ["bowl", "ciotola"], ["vegetables", "verdure"], ["cucumber", "cetriolo"], ["lettuce", "lattuga"], ["cupboard", "armadietto"], ["microwave", "forno a microonde"], ["ponytail", "coda (di capelli)"]]}, {"img": "img/sp2-b1b.jpg", "d": "A tennis lesson for children on an outdoor tennis court in a city. A tall man, the coach, is standing near the net holding a racket and some balls. Several children with rackets are standing on the court, waiting for their turn or practising. They are wearing T-shirts, shorts and trainers. In the foreground there is the net and two baskets full of yellow tennis balls. In the background there are tall buildings, a fence and street lamps. The sky is grey and cloudy.", "w": [["tennis court", "campo da tennis"], ["racket", "racchetta"], ["net", "rete"], ["coach", "allenatore"], ["basket", "cestino"], ["hit the ball", "colpire la palla"], ["practise", "allenarsi"], ["wait for your turn", "aspettare il proprio turno"], ["shorts", "pantaloncini"], ["building", "edificio"]]}, {"img": "img/sp2-b1c.jpg", "d": "An art lesson. A group of students are sitting around a big table and painting. The teacher, a man in a white shirt and a dark waistcoat, is leaning over the table and helping a student. The walls and the ceiling are covered with paintings and pictures. On the table there are paints, brushes, paper and jars of water. On the right, in the foreground, a boy is painting a picture of trees which is standing on an easel. The room is colourful and the students look busy and interested.", "w": [["art lesson", "lezione di arte"], ["paint", "dipingere"], ["paintbrush", "pennello"], ["painting", "dipinto"], ["easel", "cavalletto"], ["jar", "barattolo"], ["ceiling", "soffitto"], ["lean over", "chinarsi"], ["draw", "disegnare"], ["colourful", "colorato"]]}, {"img": "img/sp2-b2b.jpg", "d": "A man is sitting at a wooden table, reading a letter and smiling: it is probably good news. He has very short hair and is wearing a brown cardigan over a white shirt. He is holding the letter with both hands. On the table there are a mug, a pen, an open envelope, some papers and a round white object. Behind him there is a brick wall with a clock, and there are some green plants on the left and on the right.", "w": [["letter", "lettera"], ["envelope", "busta"], ["mug", "tazza (grande)"], ["brick wall", "muro di mattoni"], ["clock", "orologio (da parete)"], ["plant", "pianta"], ["good news", "buone notizie"], ["pleased", "contento"], ["hold", "tenere in mano"], ["cardigan", "cardigan"]]}, {"img": "img/sp2-b2c.jpg", "d": "A young person in a red jumper and glasses is kneeling on a big blue cushion on the floor of a living room and writing on a sheet of paper. On the floor there are also books, papers, a red mug and a telephone. The floor is wooden. On the left there is a wicker armchair; on the wall there is a white radiator; next to it there is a wooden chair with a jacket on it. On the right there is a dark blue sofa with a white cushion, and a white door. The wall is green. Perhaps the person is studying or doing homework.", "w": [["floor", "pavimento"], ["cushion", "cuscino"], ["kneel", "inginocchiarsi"], ["sheet of paper", "foglio di carta"], ["radiator", "termosifone"], ["armchair", "poltrona"], ["mug", "tazza (grande)"], ["door", "porta"], ["do homework", "fare i compiti"], ["take notes", "prendere appunti"]]}, {"img": "img/sp2-b3b.jpg", "d": "Three children or teenagers, two girls and a boy with red hair, are playing chess at a big wooden table in a library, probably at school. The two on the outside are wearing blue sweatshirts, perhaps a school uniform; the girl in the middle is wearing a dark one. The chessboard is in the middle of the table, with black and white pieces. The boy on the right is moving a piece. The girl in the middle is thinking, with her hand on her chin. The girl on the left is watching. In the background there are bookshelves full of books.", "w": [["play chess", "giocare a scacchi"], ["chessboard", "scacchiera"], ["piece", "pezzo"], ["move", "muovere"], ["library", "biblioteca"], ["bookshelves", "scaffali"], ["sweatshirt", "felpa"], ["school uniform", "divisa scolastica"], ["concentrate", "concentrarsi"], ["chin", "mento"]]}, {"img": "img/sp2-b3c.jpg", "d": "Three young children are sitting in front of an old computer. The boy in the middle has dark curly hair and is wearing a purple T-shirt; he is typing on the keyboard and looking at the screen. Two other children with fair hair, in the foreground on the right, are watching him. The desk is red. On the desk there are the big old monitor, a keyboard, a joystick, a mouse, a small teddy bear and a printer. Perhaps they are playing a computer game or learning to use the computer.", "w": [["screen", "schermo"], ["keyboard", "tastiera"], ["type", "scrivere alla tastiera"], ["printer", "stampante"], ["joystick", "joystick"], ["curly hair", "capelli ricci"], ["desk", "scrivania"], ["teddy bear", "orsacchiotto"], ["computer game", "videogioco"], ["old-fashioned", "antiquato"]]}, {"img": "img/sp2-b4b.jpg", "d": "A man is eating in a café or a self-service restaurant. He has short dark hair and is wearing a dark green jumper. He is holding a fork with some food near his open mouth and a knife in his other hand. On his table there are a plate and some red pots or teapots. In the background other customers are sitting at tables and eating; on the right an elderly man in a blue jumper is having his meal. There are pink and grey chairs. It is probably lunchtime.", "w": [["fork", "forchetta"], ["knife", "coltello"], ["plate", "piatto"], ["teapot", "teiera"], ["customer", "cliente"], ["self-service restaurant", "self-service"], ["mouth", "bocca"], ["have lunch", "pranzare"], ["hungry", "affamato"], ["jumper", "maglione"]]}, {"img": "img/sp2-b4c.jpg", "d": "A family is having a meal in a bright kitchen. The mother is standing in the middle and serving soup from a saucepan with a big spoon; she is wearing a jumper, a checked scarf and an oven glove. The father, on the left, is wearing a blue shirt and glasses and is eating a sandwich. A little boy with glasses, on the right, is laughing and looking at his mother. Another child with curly hair is sitting with his or her back to the camera. On the table there are sandwiches, bowls of soup, glasses of milk and an apple. Behind them there are white cupboards, a coffee machine and a toaster.", "w": [["soup", "zuppa / minestra"], ["saucepan", "pentola"], ["ladle", "mestolo"], ["oven glove", "guanto da forno"], ["sandwich", "panino"], ["glass of milk", "bicchiere di latte"], ["pour", "versare"], ["toaster", "tostapane"], ["coffee machine", "macchina del caffè"], ["curly hair", "capelli ricci"]]}, {"img": "img/sp2-b4d.jpg", "d": "A restaurant with white tablecloths. On the right a waiter in a white shirt and a tie is standing next to a table and serving or talking to a group of customers who are having a meal; there is a bottle of wine on their table. In the foreground on the left a young woman with short dark hair is sitting alone at a table. In the background a woman with blond hair is sitting at another table. There are wooden chairs, glasses, a big green plant and a window. The restaurant looks quite elegant.", "w": [["waiter", "cameriere"], ["tablecloth", "tovaglia"], ["customer", "cliente"], ["order", "ordinare"], ["serve", "servire"], ["bottle of wine", "bottiglia di vino"], ["tie", "cravatta"], ["menu", "menù"], ["bill", "conto"], ["on her own", "da sola"]]}, {"img": "img/sp2-d1b.jpg", "d": "Two young women are sitting at a small round table outside a café after going shopping. The woman on the left has long blond hair; she is talking on her mobile phone and smiling. The woman on the right has long dark hair and a white top; she is looking down into a white shopping bag and smiling. On the table there are white cups, a teapot and a white handbag. On the ground next to them there are several shopping bags, and a brown bag is hanging on the chair.", "w": [["shopping bag", "sacchetto della spesa / degli acquisti"], ["go shopping", "fare shopping"], ["be on the phone", "essere al telefono"], ["teapot", "teiera"], ["cup", "tazza"], ["handbag", "borsa"], ["café", "bar / caffè"], ["have a break", "fare una pausa"], ["look into", "guardare dentro"], ["pleased", "contento"]]}, {"img": "img/sp2-d1c.jpg", "d": "A young woman with short dark hair is sitting on a black office chair at a desk in a bright room. She is working or studying at a computer and at the same time eating something, a sandwich or a snack. She is wearing a light T-shirt and dark trousers. On the desk there are an old computer, a keyboard, a telephone, a blue mug with pens and some books and papers. The walls are bright green and white, and behind her there is a big window. On the wall there is a calendar or a picture with sunflowers.", "w": [["desk", "scrivania"], ["office chair", "sedia da ufficio"], ["keyboard", "tastiera"], ["screen", "schermo"], ["snack", "spuntino"], ["mug", "tazza (grande)"], ["window", "finestra"], ["work from home", "lavorare da casa"], ["at the same time", "nello stesso tempo"], ["busy", "indaffarato"]]}, {"img": "img/sp2-d2b.jpg", "d": "A teenage boy with dark hair is sitting alone at a dark red kitchen table, eating a biscuit or a piece of toast. He is wearing a black T-shirt. In front of him there are a white mug and two plates, one with grapes and biscuits. In the foreground there is a big bowl of fruit with oranges, bananas and red apples. Behind him there is a kitchen with wooden cupboards, a kettle and a cooker. He is probably having breakfast or a snack.", "w": [["bowl of fruit", "ciotola di frutta"], ["grapes", "uva"], ["biscuit", "biscotto"], ["mug", "tazza (grande)"], ["plate", "piatto"], ["kettle", "bollitore"], ["cupboard", "armadietto"], ["cooker", "cucina (fornelli)"], ["have breakfast", "fare colazione"], ["on his own", "da solo"]]}, {"img": "img/sp2-d2c.jpg", "d": "A family of four are sitting close together on a red sofa in a living room with red brick walls, reading. The father, on the left, is wearing a yellow checked shirt and is reading a newspaper or magazine with his son, who is leaning on him. The mother, on the right, has dark hair and is reading a book with her little daughter, who is wearing pink clothes and pink shoes. In the foreground there is a wooden coffee table with a white vase of flowers, a blue and white mug and plates with a cake or bread roll. Behind them there is a window with curtains.", "w": [["sofa", "divano"], ["brick wall", "muro di mattoni"], ["newspaper", "giornale"], ["vase of flowers", "vaso di fiori"], ["coffee table", "tavolino"], ["curtains", "tende"], ["mug", "tazza (grande)"], ["read together", "leggere insieme"], ["lean on", "appoggiarsi a"], ["cosy", "accogliente"]]}, {"img": "img/sp2-d3b.jpg", "d": "A mother and her three young children are in the street in front of a big white house, next to a silver car. The mother is standing in the middle; she has long hair and is wearing a dark jacket and high-heeled shoes. She is carrying a baby on one arm and a big black bag and some other things in her other hand. In front of her a boy with a rucksack, wearing a denim jacket and shorts, and a little girl in a pink jacket are holding or pulling a pink bag. Behind them there are green grass, trees and a letterbox. Perhaps they are leaving for school or coming home.", "w": [["carry", "portare (in braccio, in mano)"], ["baby", "bambino piccolo / neonato"], ["rucksack", "zaino"], ["denim jacket", "giacca di jeans"], ["high-heeled shoes", "scarpe con il tacco"], ["letterbox", "cassetta delle lettere"], ["pull", "tirare"], ["get into the car", "salire in macchina"], ["busy", "indaffarato"], ["in a hurry", "di fretta"]]}, {"img": "img/sp2-d3c.jpg", "d": "A man is cooking in a bright white kitchen. He has short dark hair and glasses and is wearing a beige jumper with dark stripes. He is standing at the cooker, stirring something in a big metal saucepan with one hand, and with the other hand he is holding a mobile phone and looking at it. In the foreground there is a white table or worktop with letters, newspapers and papers and a glass bowl of green grapes and other fruit. Behind him there are a sink, a window and white cupboards. He is doing two things at the same time.", "w": [["cooker", "cucina (fornelli)"], ["saucepan", "pentola"], ["stir", "mescolare"], ["sink", "lavandino"], ["mobile phone", "cellulare"], ["grapes", "uva"], ["newspaper", "giornale"], ["glasses", "occhiali"], ["at the same time", "nello stesso tempo"], ["recipe", "ricetta"]]}, {"img": "img/sp2-d4b.jpg", "d": "A lot of young people, probably students, are sitting on the grass in a park or in a square on a sunny spring day. In the foreground a small group of friends are sitting in a circle, eating and talking; a girl in a pink top is standing and bending over a bag. There are bags and rucksacks on the grass. On the left in the background there is a big stone fountain, and behind there are large old white buildings, perhaps a university, and trees with green leaves. Everybody looks relaxed.", "w": [["grass", "erba"], ["fountain", "fontana"], ["university", "università"], ["students", "studenti"], ["sit in a circle", "sedersi in cerchio"], ["have a picnic", "fare un picnic"], ["rucksack", "zaino"], ["lunch break", "pausa pranzo"], ["crowded", "affollato"], ["spring", "primavera"]]}, {"img": "img/sp2-d4c.jpg", "d": "Three young people, students, are having lunch at a round table in a school or college canteen. The boy on the left, in a yellow jacket, is eating a sandwich; he has a tray with a cup and a glass of orange juice. In the middle a girl with curly hair, in a blue and green jacket, is smiling and holding a fork. The boy on the right, in a red checked shirt, is laughing and looking at an open book. On the table there are trays, plates of food, drinks and books. In the background other students are sitting at other tables, and there is a red jacket on a chair in the foreground.", "w": [["canteen", "mensa"], ["tray", "vassoio"], ["sandwich", "panino"], ["fork", "forchetta"], ["orange juice", "succo d'arancia"], ["curly hair", "capelli ricci"], ["checked shirt", "camicia a quadretti"], ["classmates", "compagni di classe"], ["have lunch", "pranzare"], ["study for a test", "studiare per una verifica"]]}, {"img": "img/sp2-c1b.jpg", "d": "A busy school or college café full of young people. In the foreground three students are sitting at a round wooden table: a girl with glasses on the left is drinking from a cup, a boy in a dark jacket in the middle is looking down at something in his hands, and a girl in a red top on the right is smiling and holding a mobile phone. On the table there are a bottle of orange juice, a lunch box and mobile phones. In the background many other students are sitting at tables, talking, and some people are standing. There are bags and jackets on the chairs.", "w": [["canteen", "mensa"], ["round table", "tavolo rotondo"], ["students", "studenti"], ["mobile phone", "cellulare"], ["orange juice", "succo d'arancia"], ["lunch box", "contenitore del pranzo"], ["have a break", "fare una pausa"], ["chat", "chiacchierare"], ["crowded", "affollato"], ["noisy", "rumoroso"]]}, {"img": "img/sp2-c1c.jpg", "d": "An outdoor restaurant on a terrace with a white roof, on a sunny day. On the right a young waitress with dark hair, in a white shirt and a black waistcoat, is serving plates of salad to a group of elderly people sitting at a white table. A man in a grey jacket is in the foreground on the left, and a woman in a green top is smiling. On the table there are glasses, bottles and plates. In the background there are other customers at other tables, waiters, and the buildings of a town.", "w": [["waitress", "cameriera"], ["terrace", "terrazza"], ["serve", "servire"], ["plate", "piatto"], ["salad", "insalata"], ["elderly people", "persone anziane"], ["customer", "cliente"], ["roof", "tetto"], ["order", "ordinare"], ["have lunch", "pranzare"]]}, {"img": "img/sp2-c2b.jpg", "d": "Four young women are sitting at a table on a terrace by the sea on a bright sunny day. They are laughing, talking and eating; some of them have a hand near their mouth. They have long dark hair and are wearing summer clothes. On the table there are glasses of orange juice, plates of food and drinks. In the background there are the sea, a rocky hill with trees and a white wall or building. They look happy; perhaps they are on holiday.", "w": [["terrace", "terrazza"], ["by the sea", "in riva al mare"], ["laugh", "ridere"], ["glass", "bicchiere"], ["orange juice", "succo d'arancia"], ["rocks", "scogli / rocce"], ["be on holiday", "essere in vacanza"], ["summer clothes", "vestiti estivi"], ["have fun", "divertirsi"], ["friends", "amiche / amici"]]}, {"img": "img/sp2-c2c.jpg", "d": "A family on a walk in the mountains on a sunny day. On the left some adults and small children are sitting on a long wooden bench, resting; a woman in the foreground has a black rucksack, a cap, shorts and walking boots, and the children are wearing sun hats. In the middle a little girl in pink is standing. On the right a person is standing and taking a photo of them. There are tall green trees, rocks and a path, and in the background there are high mountains with some snow and a blue sky.", "w": [["mountains", "montagne"], ["bench", "panchina"], ["rucksack", "zaino"], ["walking boots", "scarponi"], ["cap", "berretto con visiera"], ["sun hat", "cappello da sole"], ["have a rest", "riposarsi"], ["path", "sentiero"], ["take a photo", "scattare una foto"], ["go hiking", "fare escursioni"]]}, {"img": "img/sp2-c3b.jpg", "d": "A family of three, a mother, a daughter and a father, are sitting close together on a bench next to a river or lake on a sunny autumn day. The girl in the middle is holding an open book and they are all looking at it and smiling. The mother has red hair and is wearing a green jumper and light trousers; the father is wearing a red jumper and jeans. Behind the bench there are green metal railings and the blue water. Next to the bench there are pots of yellow and red flowers. In the background there are a bridge, some boats, buildings and trees with autumn colours.", "w": [["bench", "panchina"], ["river", "fiume"], ["bridge", "ponte"], ["railings", "ringhiera"], ["flowers", "fiori"], ["read a book", "leggere un libro"], ["autumn", "autunno"], ["boat", "barca"], ["jumper", "maglione"], ["spend time together", "passare del tempo insieme"]]}, {"img": "img/sp2-c3c.jpg", "d": "A street market on a sunny day, perhaps in a seaside town, with tall palm trees on the left. In the foreground there is a big stall with a lot of shoes and sandals on the table and many colourful bags hanging above. A woman in a white jacket and some other customers are standing at the stall, looking at the shoes and choosing. The stall has a white cover. In the background other people are walking along the street and there are some buildings.", "w": [["street market", "mercato all'aperto"], ["market stall", "bancarella"], ["shoes", "scarpe"], ["sandals", "sandali"], ["handbag", "borsa"], ["palm tree", "palma"], ["customer", "cliente"], ["choose", "scegliere"], ["try on", "provare (vestiti, scarpe)"], ["cheap", "economico"]]}, {"img": "img/sp2-c4b.jpg", "d": "A group of people are playing volleyball outdoors in a big square in a modern city. There is a net in the middle; two players on the right and several players on the left are wearing T-shirts and shorts, and the ball is in the air. In the background there are very tall buildings (skyscrapers) with a lot of windows, some green trees and, on the left, a large white boat. The sky is blue and it is sunny; the buildings make long shadows on the ground.", "w": [["play volleyball", "giocare a pallavolo"], ["net", "rete"], ["player", "giocatore"], ["team", "squadra"], ["skyscraper", "grattacielo"], ["square", "piazza"], ["boat", "barca"], ["shadow", "ombra"], ["shorts", "pantaloncini"], ["hit the ball", "colpire la palla"]]}, {"img": "img/sp2-c4c.jpg", "d": "A father and his young son are playing chess at a kitchen table. The father, on the left, is almost bald and is wearing a black jumper; he is moving a piece on the chessboard. The boy, on the right, is wearing a blue top; he is eating something and looking at the board. The table has a blue and white checked tablecloth. On the table there are also a vase of white flowers, a red jug, candles and a plate with some biscuits or fruit. There are wooden chairs, a window with plants behind them and a white brick wall on the right. It is probably evening because it is dark outside.", "w": [["play chess", "giocare a scacchi"], ["chessboard", "scacchiera"], ["piece", "pezzo"], ["move", "muovere"], ["tablecloth", "tovaglia"], ["vase of flowers", "vaso di fiori"], ["jug", "brocca"], ["candle", "candela"], ["bald", "calvo"], ["concentrate", "concentrarsi"]]}, {"img": "img/sp2-c4d.jpg", "d": "A park with big old trees and green grass on a sunny day. In the foreground on the left a man in a red T-shirt, jeans, a cap and white trainers is throwing or catching a ball, which is in the air. On the right two other people are standing and waiting for the ball; one is wearing a red top. In the background some people are sitting on the grass in the shade of the trees. They are probably friends or a family playing together.", "w": [["park", "parco"], ["grass", "erba"], ["throw", "lanciare"], ["catch", "prendere al volo"], ["ball", "palla"], ["cap", "berretto con visiera"], ["trainers", "scarpe da ginnastica"], ["shade", "ombra (riparo dal sole)"], ["tree", "albero"], ["spend time outdoors", "stare all'aperto"]]}]};
+let cur = -1;
+function efScore(nome, giuste, tot){ if (window.EFTrack && tot > 0) EFTrack.event('punteggio:' + nome + ' (su ' + tot + ')', Math.round(giuste / tot * 100)); }
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+/* ---- voce inglese del browser (britannica se c'è) ---- */
+function voice(){
+  const v = ('speechSynthesis' in window) ? speechSynthesis.getVoices() : [];
+  return v.find(x=>x.lang==='en-GB') || v.find(x=>x.lang==='en-US') || v.find(x=>x.lang && x.lang.indexOf('en')===0) || null;
+}
+if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = function(){}; speechSynthesis.getVoices(); }
+function say(text){
+  if (!('speechSynthesis' in window) || !text) return;
+  // per l'ascolto: niente puntini, le barre diventano pause, niente parentesi
+  const t = String(text).replace(/…/g,' ').replace(/\s*\/\s*/g,', ').replace(/[()]/g,' ').replace(/\+\s*-ing/g,'').trim();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'en-GB'; const vv = voice(); if (vv) u.voice = vv; u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+
+/* ---- risposte scritte: restano solo su questo dispositivo ---- */
+
+/* ---- descrizioni scritte: restano solo su questo dispositivo ---- */
+const SKEY = 'b1sp2_desc_v1';
+let ANS = {};
+try { ANS = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { ANS = {}; }
+function saveAns(){ try { localStorage.setItem(SKEY, JSON.stringify(ANS)); } catch (e) {} }
+function words(s){ const t = String(s||'').trim(); return t ? t.split(/\s+/).length : 0; }
+function pkey(i){ return DATA.photos[i].img.replace(/^.*sp2-|\.jpg$/g, ''); }
+const MINW = 30;
+function countMsg(n){ return n + ' parole' + (n < 60 ? ' · in un minuto se ne dicono almeno 60' : ' · lunghezza giusta'); }
+function typed(ta){
+  const v = ta.value;
+  if (v.trim()) ANS[pkey(cur)] = v; else delete ANS[pkey(cur)];
+  saveAns();
+  document.getElementById('dInfo').textContent = countMsg(words(v));
+  document.getElementById('dGram').innerHTML = '';
+}
+
+/* ---- timer di un minuto ---- */
+let T = null;
+function tDraw(left){
+  const c = document.getElementById('tClock');
+  c.textContent = '0:' + String(left).padStart(2, '0'); c.classList.toggle('end', left === 0);
+  document.getElementById('tBar').style.width = ((60 - left) / 60 * 100) + '%';
+}
+function tStop(reset){
+  if (T) { clearInterval(T.id); T = null; }
+  document.getElementById('tBtn').textContent = '▶ Avvia 1 minuto';
+  if (reset) { tDraw(60); document.getElementById('tMsg').textContent = 'Guarda la foto, avvia il tempo e descrivila ad alta voce.'; }
+}
+function beep(){
+  try { const A = new (window.AudioContext || window.webkitAudioContext)(); const o = A.createOscillator(), g = A.createGain(); o.connect(g); g.connect(A.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(A.currentTime + 0.5); } catch (e) {}
+}
+function tToggle(){
+  if (T) { tStop(true); return; }
+  const end = Date.now() + 60000;
+  document.getElementById('tBtn').textContent = '■ Ferma';
+  document.getElementById('tMsg').textContent = 'Parla senza fermarti: se ti manca una parola, spiegala con altre parole.';
+  tDraw(60);
+  T = { id: setInterval(() => {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    tDraw(left);
+    if (left === 0) { tStop(false); beep(); document.getElementById('tMsg').textContent = 'Tempo! Sei riuscito a parlare per tutto il minuto? Se no, riprova: aggiungi vestiti, oggetti, sfondo e un’ipotesi.'; if (window.EFTrack) EFTrack.event('Speaking B1 · Part 2 · foto ' + (cur + 1) + ' · minuto completato', 1); }
+  }, 250) };
+}
+
+/* ---- correzione di massima della descrizione (senso, lessico, grammatica che si sente parlando), dal motore dei tutor del sito ---- */
+const FIX_URL = 'https://tutor1.cristinavallini64.workers.dev/';
+function showFix(box, c){
+  if (c.ok === true) box.innerHTML = '<span class="ok">✓ Va bene così. Adesso descrivi la foto ad alta voce senza leggere.</span>';
+  else if (c.commento) box.innerHTML = '<div class="gi"><span>' + esc(c.commento) + '</span></div>';
+  else box.innerHTML = '<div class="gi">' +
+    (Array.isArray(c.errori) ? c.errori.map(e => '<span class="pair"><span class="bad">' + esc(e.sbagliato) + '</span> → <span class="good">' + esc(e.giusto) + '</span></span>').join('') : '') +
+    (c.corretta ? '<span class="fix"><button class="spk" title="Ascolta" onclick="say(this.dataset.t)" data-t="' + esc(c.corretta) + '">🔊</button><span class="good">' + esc(c.corretta) + '</span></span>' : '') + '</div>';
+}
+const FIRST = {};
+async function fixDesc(btn){
+  const ta = document.getElementById('dText'), box = document.getElementById('dGram');
+  const v = ta.value.trim(), i = cur;
+  if (btn.disabled) return;
+  if (words(v) < MINW) { box.innerHTML = '<span class="wait">La descrizione è troppo corta (' + words(v) + ' parole): scrivine almeno ' + MINW + ' prima di farla correggere. Guarda i sei passi qui sopra.</span>'; return; }
+  if (ta.dataset.done === v) return;
+  btn.disabled = true; btn.textContent = 'Sto correggendo…'; box.innerHTML = '';
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 32000);
+    const q = 'Describe the photograph: say what you can see in it. (What the photograph really shows: ' + DATA.photos[i].d + ')';
+    const r = await fetch(FIX_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'speaking_b1', items: [{ q: q, a: v }] }), signal: ctl.signal });
+    clearTimeout(tm);
+    const j = await r.json().catch(() => ({}));
+    const c = r.ok && Array.isArray(j.correzioni) ? j.correzioni[0] : null;
+    if (!c || (c.ok !== true && c.ok !== false)) throw new Error('errore');
+    if (i !== cur) return;
+    ta.dataset.done = v;
+    if (!FIRST[i]) { FIRST[i] = true; efScore('Speaking B1 · Part 2 · foto ' + (i + 1) + ' · descrizione', c.ok === true ? 1 : 0, 1); }
+    showFix(box, c);
+  } catch (e) {
+    box.innerHTML = '<span class="wait">La correzione in questo momento non risponde. La tua descrizione non è persa: riprova tra poco.</span>';
+  } finally {
+    btn.disabled = false; btn.textContent = '✓ Correggi la descrizione';
+  }
+}
+function printDesc(){
+  const ta = document.getElementById('dText'); ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 6) + 'px';
+  window.print();
+}
+
+/* ---- allenamento sulle parole per descrivere: vedi l'italiano, scrivi l'inglese ---- */
+let Z = null;
+function zNorm(s){ return String(s||'').toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?;:…"«»()]/g,' ').replace(/\s+/g,' ').trim(); }
+function zAccept(en){
+  const out = new Set();
+  const add = s => { const n = zNorm(s); if (n) out.add(n); };
+  const both = s => { add(s.replace(/[()]/g,'')); add(s.replace(/\([^)]*\)/g,'')); };
+  both(en);
+  const parts = en.split(/\s+\/\s+/);
+  if (parts.length > 1) {
+    const first = parts[0].replace(/\([^)]*\)/g,'').trim().split(/\s+/);
+    parts.forEach((p, k) => {
+      both(p);
+      const w = p.replace(/\([^)]*\)/g,'').trim().split(/\s+/);
+      if (k > 0 && w.length < first.length) add(first.slice(0, first.length - w.length).concat(w).join(' '));
+    });
+  }
+  return out;
+}
+function startQuiz(){
+  const list = [];
+  DATA.useful.forEach(g => g.w.forEach(w => { if (!/[…+]/.test(w[0])) list.push({ en: w[0], it: w[1], g: g.n }); }));
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  Z = { q: list, tot: list.length, ok: 0, wait: false, missed: new Set() };
+  document.getElementById('quiz').classList.remove('hidden');
+  ['useful', 'btnHide', 'btnQuiz', 'lexNote'].forEach(x => document.getElementById(x).classList.add('hidden'));
+  zShow();
+}
+function endQuiz(){
+  Z = null;
+  document.getElementById('quiz').classList.add('hidden');
+  ['useful', 'btnHide', 'btnQuiz', 'lexNote'].forEach(x => document.getElementById(x).classList.remove('hidden'));
+}
+function zShow(){
+  const fb = document.getElementById('zFb'), inp = document.getElementById('zIn');
+  if (!Z.q.length) {
+    document.getElementById('zGroup').textContent = 'Finito';
+    document.getElementById('zIt').textContent = 'Hai scritto tutte le parole per descrivere.';
+    fb.className = 'fb ok'; fb.textContent = Z.missed.size ? 'Da ripassare: ' + [...Z.missed].join(', ') : 'Tutte giuste al primo colpo.';
+    inp.classList.add('hidden'); document.getElementById('zBtn').classList.add('hidden');
+    document.getElementById('zProg').textContent = Z.tot + ' / ' + Z.tot;
+    if (!Z.sent) { Z.sent = true; efScore('Speaking B1 · Part 2 · lessico per descrivere', Z.tot - Z.missed.size, Z.tot); }
+    return;
+  }
+  const c = Z.q[0];
+  inp.classList.remove('hidden'); document.getElementById('zBtn').classList.remove('hidden');
+  document.getElementById('zGroup').textContent = c.g;
+  document.getElementById('zIt').textContent = c.it;
+  inp.value = ''; inp.readOnly = false; fb.className = 'fb'; fb.textContent = '';
+  document.getElementById('zBtn').textContent = 'Controlla';
+  document.getElementById('zProg').textContent = Z.ok + ' / ' + Z.tot;
+  Z.wait = false; inp.focus();
+}
+function zEnter(){
+  if (!Z) return;
+  const fb = document.getElementById('zFb'), inp = document.getElementById('zIn');
+  if (Z.wait) { zShow(); return; }
+  if (!Z.q.length) return;
+  const c = Z.q[0];
+  if (!inp.value.trim()) return;
+  if (zAccept(c.en).has(zNorm(inp.value))) {
+    Z.q.shift(); Z.ok++;
+    fb.className = 'fb ok'; fb.textContent = '✓ ' + c.en;
+  } else {
+    Z.q.push(Z.q.shift()); Z.missed.add(c.en);
+    fb.className = 'fb no'; fb.textContent = '✗ Si dice: ' + c.en + ' — te la richiedo più avanti.';
+  }
+  say(c.en);
+  inp.readOnly = true; Z.wait = true;
+  document.getElementById('zBtn').textContent = 'Avanti';
+  document.getElementById('zProg').textContent = Z.ok + ' / ' + Z.tot;
+}
+function wItem(w){
+  return '<button class="w" data-t="'+esc(w[0])+'" onclick="tapWord(this)"><span class="ic">🔊</span><span class="e">'+esc(w[0])+'</span><span class="i">'+esc(w[1])+'</span></button>';
+}
+function tapWord(el){ say(el.dataset.t); if (document.body.classList.contains('hideit')) el.classList.toggle('show'); }
+function groupHtml(g){
+  return '<div class="group"><div class="gname">'+esc(g.n)+'<small>'+g.w.length+'</small></div><div class="words">'+g.w.map(wItem).join('')+'</div></div>';
+}
+function toggleIt(){
+  const on = document.body.classList.toggle('hideit');
+  document.getElementById('btnHide').textContent = on ? "Mostra l'italiano" : "Nascondi l'italiano";
+  document.querySelectorAll('.w.show').forEach(e=>e.classList.remove('show'));
+}
+
+
+function toggleWords(){
+  const b = document.getElementById('wordsBox'), open = b.classList.toggle('hidden') === false;
+  document.getElementById('btnWords').textContent = open ? 'Nascondi le parole di questa foto' : 'Mostra le parole di questa foto';
+}
+function renderHome(){
+  document.getElementById('grid').innerHTML = DATA.photos.map((p, i) =>
+    '<button class="pcard" onclick="go(' + i + ')"><img src="' + p.img + '" alt="Foto ' + (i + 1) + '" loading="lazy"><div class="lab">Foto ' + (i + 1) + (ANS[pkey(i)] ? '<small>✓ scritta</small>' : '') + '</div></button>').join('');
+  document.getElementById('useful').innerHTML = DATA.useful.map(groupHtml).join('');
+}
+function renderPhoto(i){
+  const p = DATA.photos[i];
+  document.getElementById('tTitle').innerHTML = 'Foto ' + (i + 1) + '<small>' + (i + 1) + ' di ' + DATA.photos.length + '</small>';
+  const im = document.getElementById('pImg'); im.style.width = ''; im.onload = function(){ im.style.width = Math.min(720, Math.round(im.naturalWidth * 1.7)) + 'px'; }; im.src = p.img; im.alt = 'Foto ' + (i + 1);
+  document.getElementById('wordsBox').innerHTML = '<div class="words">' + p.w.map(wItem).join('') + '</div>';
+  document.getElementById('wordsBox').classList.add('hidden');
+  document.getElementById('btnWords').textContent = 'Mostra le parole di questa foto';
+  const ta = document.getElementById('dText'); ta.value = ANS[pkey(i)] || ''; delete ta.dataset.done; ta.style.height = '';
+  document.getElementById('dInfo').textContent = countMsg(words(ta.value));
+  document.getElementById('dGram').innerHTML = '';
+  tStop(true);
+  document.getElementById('btnPrev').style.visibility = i > 0 ? 'visible' : 'hidden';
+  document.getElementById('btnNext').style.visibility = i < DATA.photos.length - 1 ? 'visible' : 'hidden';
+}
+function show(i){
+  cur = i;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (Z) endQuiz();
+  if (T) tStop(true);
+  const home = i < 0;
+  document.getElementById('home').classList.toggle('hidden', !home);
+  document.getElementById('topic').classList.toggle('hidden', home);
+  document.getElementById('btnAll').classList.toggle('hidden', home);
+  if (home) renderHome(); else renderPhoto(i);
+  window.scrollTo(0, 0);
+}
+function go(i){
+  if (i >= DATA.photos.length) i = -1;
+  location.hash = i < 0 ? '' : 'f' + (i + 1);
+}
+function fromHash(){
+  const m = /^#f(\d+)$/.exec(location.hash);
+  const n = m ? parseInt(m[1], 10) - 1 : -1;
+  show(n >= 0 && n < DATA.photos.length ? n : -1);
+}
+window.addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</body>
+</html>
